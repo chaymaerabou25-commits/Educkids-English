@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduKids English - Interactive Learning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">🌟 EduKids <span>English</span></div>
+        <div class="user-info">
+            <span>Hello, <strong>{{ user }}</strong>! 👋</span>
+            <a href="{{ url_for('logout') }}" class="btn-logout">Quitter</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-box">
+            <h1>Let's Learn English Together! 🎈</h1>
+            <p>Clique sur une carte pour écouter le mot en anglais, puis utilise ton micro pour valider l'échange vocal !</p>
+        </section>
+
+        <section class="cards-grid">
+            <div class="word-card card-yellow" onclick="speakWord('Apple')">
+                <div class="emoji">🍎</div>
+                <h3>Apple</h3>
+                <p>Une pomme</p>
+                <span class="listen-tag">🔊 Écouter</span>
+            </div>
+
+            <div class="word-card card-blue" onclick="speakWord('Lion')">
+                <div class="emoji">🦁</div>
+                <h3>Lion</h3>
+                <p>Un lion</p>
+                <span class="listen-tag">🔊 Écouter</span>
+            </div>
+
+            <div class="word-card card-green" onclick="speakWord('Rainbow')">
+                <div class="emoji">🌈</div>
+                <h3>Rainbow</h3>
+                <p>Un arc-en-ciel</p>
+                <span class="listen-tag">🔊 Écouter</span>
+            </div>
+
+            <div class="word-card card-pink" onclick="speakWord('Rocket')">
+                <div class="emoji">🚀</div>
+                <h3>Rocket</h3>
+                <p>Une fusée</p>
+                <span class="listen-tag">🔊 Écouter</span>
+            </div>
+        </section>
+
+        <section class="voice-challenge">
+            <h2>🎤 Échange Vocal Obligatoire</h2>
+            <p>Prononce à voix haute le mot affiché pour gagner une étoile :</p>
+            <div class="target-word" id="target-word">Apple</div>
+
+            <div class="voice-controls">
+                <button onclick="speakCurrentTarget()" class="btn btn-secondary">🔊 Écouter le modèle</button>
+                <button onclick="startVoiceCheck()" class="btn btn-primary" id="mic-btn">🎙️ Parler maintenant</button>
+                <button onclick="nextWord()" class="btn btn-next">Mot suivant ➡️</button>
+            </div>
+
+            <div id="voice-feedback" class="feedback-box">Appuie sur le micro et dis le mot en anglais !</div>
+            <div class="score-badge">Étoiles gagnées : <span id="stars-count">0</span> ⭐</div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

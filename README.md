@@ -1,2 +1,2 @@
-# Educkids-English
-Educational platform for primary school children to learn English.
+# EduKids-English
+Plateforme éducative pour apprendre l'anglais aux enfants du primaire.
