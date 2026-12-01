@@ -1,13 +1,10 @@
+import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, session
+from werkzeug.security import generate_password_hash, check_password_hash
+from database import get_db_connection
 
 app = Flask(__name__)
 app.secret_key = "edukids_secret_key_2026"
-
-# Comptes de démonstration + nouveaux inscrits
-USERS = {
-    "sara": "1234",
-    "adam": "1234"
-}
 
 @app.route("/", methods=["GET", "POST"])
 def login():
@@ -17,17 +14,36 @@ def login():
         password = request.form.get("password", "").strip()
         action = request.form.get("action")
 
-        if action == "register":
-            if username and password:
-                USERS[username] = password
-                session["user"] = username.capitalize()
-                return redirect(url_for("dashboard"))
+        if not username or not password:
             error = "Remplis ton prénom et ton mot de passe !"
-        else:
-            if username in USERS and USERS[username] == password:
+            return render_template("login.html", error=error)
+
+        conn = get_db_connection()
+
+        if action == "register":
+            try:
+                password_hash = generate_password_hash(password)
+                conn.execute(
+                    "INSERT INTO users (username, password_hash) VALUES (?, ?)",
+                    (username, password_hash)
+                )
+                conn.commit()
                 session["user"] = username.capitalize()
+                conn.close()
+                return redirect(url_for("dashboard"))
+            except sqlite3.IntegrityError:
+                error = "Ce prénom existe déjà ! Choisis-en un autre ou connecte-toi."
+        else:
+            user = conn.execute(
+                "SELECT * FROM users WHERE username = ?", (username,)
+            ).fetchone()
+            if user and check_password_hash(user["password_hash"], password):
+                session["user"] = user["username"].capitalize()
+                conn.close()
                 return redirect(url_for("dashboard"))
             error = "Prénom ou mot de passe incorrect ! (Essaie : sara / 1234)"
+
+        conn.close()
 
     return render_template("login.html", error=error)
 
