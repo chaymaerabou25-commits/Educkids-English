@@ -1,9 +1,9 @@
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
-from database import get_db_connection
+from app.database.connection import get_db_connection
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="app/templates", static_folder="app/static")
 app.secret_key = "edukids_secret_key_2026"
 
 @app.route("/", methods=["GET", "POST"])
@@ -16,7 +16,7 @@ def login():
 
         if not username or not password:
             error = "Remplis ton prénom et ton mot de passe !"
-            return render_template("login.html", error=error)
+            return render_template("auth/login.html", error=error)
 
         conn = get_db_connection()
 
@@ -45,13 +45,13 @@ def login():
 
         conn.close()
 
-    return render_template("login.html", error=error)
+    return render_template("auth/login.html", error=error)
 
 @app.route("/learn")
 def dashboard():
     if "user" not in session:
         return redirect(url_for("login"))
-    return render_template("index.html", user=session["user"])
+    return render_template("main/index.html", user=session["user"])
 
 @app.route("/logout")
 def logout():
