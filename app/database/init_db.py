@@ -1,5 +1,5 @@
 from werkzeug.security import generate_password_hash
-from database import get_db_connection
+from app.database.connection import get_db_connection
 
 def create_tables():
     conn = get_db_connection()
