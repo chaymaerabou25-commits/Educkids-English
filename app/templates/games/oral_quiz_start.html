@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Oral Quiz - EduKids English</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f5fc; margin: 0; padding: 35px 15px; }
+        .card { max-width: 520px; margin: auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 5px 20px #0001; }
+        h1 { color: #294d91; }
+        label { display: block; margin-top: 17px; font-weight: bold; }
+        input, select { box-sizing: border-box; width: 100%; padding: 12px; margin-top: 7px; border: 1px solid #ccd3df; border-radius: 8px; }
+        button { width: 100%; margin-top: 25px; padding: 14px; background: #4169c1; color: white; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        .message { background: #fff0f0; padding: 12px; border-radius: 8px; color: #a22; }
+        a { display: inline-block; margin-top: 20px; color: #4169c1; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>AI Oral Quiz</h1>
+        <p>Choose a topic and let your AI teacher prepare a quiz for you!</p>
+
+        {% for message in get_flashed_messages() %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST">
+            <label>Choose your topic</label>
+            <input type="text" name="topic"
+                   placeholder="Animals, Food, Colors..."
+                   maxlength="80" required>
+
+            <label>Your English level</label>
+            <select name="level">
+                <option value="beginner">Beginner</option>
+                <option value="elementary">Elementary</option>
+                <option value="intermediate">Intermediate</option>
+            </select>
+
+            <label>Your age</label>
+            <input type="number" name="age" min="6" max="12" value="8" required>
+
+            <label>Number of questions</label>
+            <select name="number_questions">
+                <option value="3">3 questions</option>
+                <option value="5">5 questions</option>
+                <option value="10">10 questions</option>
+            </select>
+
+            <button type="submit">Start my AI Quiz</button>
+        </form>
+
+        <a href="{{ url_for('dashboard') }}">Back to home</a>
+    </div>
+</body>
+</html>

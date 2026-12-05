@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playing AI Oral Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f5fc; margin: 0; padding: 35px 15px; }
+        .card { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 5px 20px #0001; }
+        h1 { color: #294d91; }
+        .progress { background: #e1e7f3; height: 9px; border-radius: 10px; overflow: hidden; margin: 20px 0; }
+        .bar { background: #4169c1; height: 100%; }
+        .question { font-size: 22px; margin: 25px 0; }
+        textarea { box-sizing: border-box; width: 100%; padding: 13px; border: 1px solid #ccd3df; border-radius: 8px; font-size: 16px; }
+        button { width: 100%; margin-top: 20px; padding: 14px; background: #4169c1; color: white; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        .message { background: #eef3ff; padding: 12px; border-radius: 8px; }
+        details { margin: 20px 0; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>{{ quiz_title }}</h1>
+
+        <p>Question {{ current }} of {{ total }}</p>
+
+        <div class="progress">
+            <div class="bar" style="width: {{ (current / total * 100)|round }}%"></div>
+        </div>
+
+        {% for message in get_flashed_messages() %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <div class="question">
+            {{ question.question }}
+        </div>
+
+        <details>
+            <summary>Need a hint?</summary>
+            <p>{{ question.hint }}</p>
+        </details>
+
+        <form method="POST">
+            <label for="student_answer">Your answer:</label>
+            <textarea id="student_answer" name="student_answer"
+                      rows="3" maxlength="300"
+                      placeholder="Write your answer in English..."
+                      required></textarea>
+
+            <button type="submit">Submit my answer</button>
+        </form>
+    </div>
+</body>
+</html>

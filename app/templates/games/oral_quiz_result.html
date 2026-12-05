@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f5fc; margin: 0; padding: 35px 15px; }
+        .card { max-width: 650px; margin: auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 5px 20px #0001; }
+        h1, h2 { color: #294d91; }
+        .score { font-size: 48px; font-weight: bold; color: #4169c1; text-align: center; margin: 20px; }
+        .result { border-top: 1px solid #ddd; padding: 17px 0; }
+        .button { display: inline-block; margin-top: 20px; padding: 13px 20px; background: #4169c1; color: white; border-radius: 8px; text-decoration: none; }
+        .feedback { background: #f2f5fc; padding: 12px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Quiz completed!</h1>
+        <h2>{{ quiz.title }}</h2>
+
+        <div class="score">{{ final_score }}/100</div>
+        <h2 style="text-align:center">{{ result_label }}</h2>
+
+        <h2>Your answers</h2>
+
+        {% for answer in results %}
+            <div class="result">
+                <strong>Question {{ loop.index }}:</strong>
+                <p>{{ answer.question }}</p>
+
+                <p><strong>Your answer:</strong> {{ answer.student_answer }}</p>
+
+                <p><strong>Score:</strong>
+                    {{ answer.evaluation.score }}/100
+                </p>
+
+                <div class="feedback">
+                    <strong>AI feedback:</strong>
+                    <p>{{ answer.evaluation.feedback }}</p>
+
+                    {% if answer.evaluation.correction %}
+                        <strong>Correction:</strong>
+                        <p>{{ answer.evaluation.correction }}</p>
+                    {% endif %}
+
+                    <strong>Example answer:</strong>
+                    <p>{{ answer.evaluation.model_answer }}</p>
+
+                    <p>{{ answer.evaluation.encouragement }}</p>
+                </div>
+            </div>
+        {% endfor %}
+
+        <a class="button" href="{{ url_for('oral_quiz') }}">
+            Try another quiz
+        </a>
+        <a class="button" href="{{ url_for('dashboard') }}">
+            Back to home
+        </a>
+    </div>
+</body>
+</html>
