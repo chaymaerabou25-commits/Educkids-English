@@ -1,0 +1,570 @@
+
+/* =====================================
+   EduKids English - Kids Design System
+   ===================================== */
+
+:root {
+    --primary: #5278df;
+    --primary-dark: #3458b5;
+    --secondary: #ffbd59;
+    --green: #55bd91;
+    --pink: #ff8fa3;
+    --purple: #9b83df;
+
+    --background: #f5f7ff;
+    --surface: #ffffff;
+    --text: #283653;
+    --muted: #77839c;
+    --border: #e8ecf5;
+
+    --radius: 22px;
+    --shadow: 0 8px 25px rgba(48, 70, 120, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", "Arial", sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, a, input {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+/* Main layout */
+
+.kids-page {
+    min-height: 100vh;
+    padding: 25px;
+}
+
+.kids-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* Navigation */
+
+.kids-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.kids-logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--primary-dark);
+}
+
+.kids-nav-link {
+    color: var(--muted);
+    font-weight: 800;
+    padding: 10px 16px;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.kids-nav-link:hover {
+    background: #e9eeff;
+    color: var(--primary-dark);
+}
+
+/* Welcome section */
+
+.kids-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 38px;
+    border-radius: 28px;
+    background: linear-gradient(125deg, #dce7ff, #f3e7ff);
+    margin-bottom: 35px;
+}
+
+.kids-hero h1 {
+    font-size: clamp(27px, 4vw, 42px);
+    margin: 0 0 12px;
+    color: #34539e;
+    font-weight: 900;
+}
+
+.kids-hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #53658f;
+    max-width: 600px;
+}
+
+/* Section headings */
+
+.kids-section-title {
+    font-size: 25px;
+    font-weight: 900;
+    margin: 30px 0 20px;
+}
+
+.kids-section-subtitle {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Courses and Games choices */
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.choice-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 2px solid transparent;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.choice-card:hover {
+    transform: translateY(-6px);
+    border-color: #cddaff;
+}
+
+.choice-card--courses {
+    background: #e8f0ff;
+}
+
+.choice-card--games {
+    background: #fff2dc;
+}
+
+.choice-icon {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    font-size: 38px;
+    margin-bottom: 18px;
+    background: white;
+}
+
+.choice-card h2 {
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.choice-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* Three games */
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.game-card {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: 0.25s;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    border-color: #cbd8ff;
+}
+
+.game-icon {
+    width: 80px;
+    height: 80px;
+    display: grid;
+    place-items: center;
+    border-radius: 24px;
+    font-size: 39px;
+    margin-bottom: 20px;
+}
+
+.game-icon--blue {
+    background: #e8f0ff;
+}
+
+.game-icon--yellow {
+    background: #fff1d6;
+}
+
+.game-icon--green {
+    background: #e2f7eb;
+}
+
+.game-card h3 {
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+.game-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.game-card-tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #f0f2ff;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+/* Buttons */
+
+.kids-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 23px;
+    border: none;
+    border-radius: 14px;
+    font-weight: 900;
+    transition: 0.2s;
+}
+
+.kids-btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 5px 12px #5278df35;
+}
+
+.kids-btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.kids-btn-yellow {
+    background: var(--secondary);
+    color: #503a19;
+}
+
+.kids-btn-green {
+    background: var(--green);
+    color: white;
+}
+
+/* Voice interaction */
+
+.voice-card {
+    max-width: 700px;
+    margin: 35px auto;
+    padding: 35px;
+    text-align: center;
+    background: white;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.voice-mascot {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dce8ff, #f4e4ff);
+    font-size: 75px;
+}
+
+.voice-card h2 {
+    color: var(--primary-dark);
+    font-size: 25px;
+}
+
+.voice-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.voice-button {
+    width: 85px;
+    height: 85px;
+    border: none;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 35px;
+    margin: 20px auto;
+    box-shadow: 0 7px 18px #5278df45;
+    transition: 0.2s;
+}
+
+.voice-button:hover {
+    transform: scale(1.08);
+}
+
+.voice-button.is-listening {
+    background: #e75b73;
+    animation: voice-pulse 1.2s infinite;
+}
+
+.voice-status {
+    font-weight: 900;
+    color: var(--primary-dark);
+    margin-top: 12px;
+}
+
+.voice-feedback {
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 18px;
+    background: #edf5ff;
+    line-height: 1.7;
+}
+
+/* Progress */
+
+.kids-progress {
+    height: 12px;
+    overflow: hidden;
+    background: #e9edf6;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+.kids-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #5278df, #70c5a0);
+    border-radius: 20px;
+}
+
+/* Results */
+
+.result-card {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 35px;
+    text-align: center;
+    background: white;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.result-score {
+    font-size: 55px;
+    font-weight: 900;
+    color: var(--primary);
+}
+
+.result-stars {
+    font-size: 34px;
+    letter-spacing: 7px;
+    margin: 20px;
+}
+
+/* Animations */
+
+@keyframes voice-pulse {
+    0% { box-shadow: 0 0 0 0 #e75b7350; }
+    70% { box-shadow: 0 0 0 18px #e75b7300; }
+    100% { box-shadow: 0 0 0 0 #e75b7300; }
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .game-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .kids-page {
+        padding: 15px;
+    }
+
+    .kids-hero {
+        padding: 25px;
+    }
+
+    .choice-grid,
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .choice-card {
+        padding: 22px;
+    }
+
+    .voice-card {
+        padding: 24px 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =====================================
+   AI PRONUNCIATION GAME
+   ===================================== */
+
+.voice-label {
+    display: block;
+    text-align: left;
+    margin: 20px 0 8px;
+    font-weight: 900;
+    color: var(--text);
+}
+
+.voice-select {
+    width: 100%;
+    max-width: 420px;
+    padding: 14px;
+    margin: 0 auto 10px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#generate-word {
+    display: flex;
+    margin: 20px auto 0;
+}
+
+.pronunciation-word {
+    margin: 22px auto;
+    padding: 20px;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 900;
+    color: var(--primary-dark);
+    background: #eaf0ff;
+    border: 3px dashed #b7c9ff;
+    border-radius: 22px;
+    letter-spacing: 1px;
+}
+
+.voice-button {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--primary);
+    color: white;
+    font-size: 36px;
+    cursor: pointer;
+    margin: 20px auto;
+    box-shadow: 0 7px 18px #5278df45;
+    transition: transform 0.2s;
+}
+
+.voice-button:hover:not(:disabled) {
+    transform: scale(1.08);
+}
+
+.voice-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.voice-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+#feedback-panel {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 20px;
+    background: #f4f8ff;
+}
+
+#feedback-panel h3 {
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+}
+
+#pronunciation-feedback {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+#record-status {
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+#activity-panel p {
+    line-height: 1.7;
+}
+
+#game-status {
+    min-height: 25px;
+}
+
+#feedback-panel[hidden],
+#activity-panel[hidden],
+#setup-panel[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .voice-actions {
+        flex-direction: column;
+    }
+
+    .voice-actions .kids-btn {
+        width: 100%;
+    }
+
+    .pronunciation-word {
+        font-size: 35px;
+    }
+}

@@ -190,3 +190,162 @@ def evaluate_oral_answer(
     result["is_correct"] = bool(result.get("is_correct", False))
 
     return result
+
+# ==========================================
+# GAME 1: AI PRONUNCIATION
+# ==========================================
+
+def generate_pronunciation_activity(
+    topic="Everyday English",
+    level="beginner",
+    age=8
+):
+    """Generate an English word for pronunciation practice."""
+
+    prompt = f"""
+    Create one English pronunciation activity for a child.
+
+    Topic: {topic}
+    English level: {level}
+    Age: {age}
+
+    Choose one useful and easy English word.
+
+    Return only this JSON structure:
+
+    {{
+        "word": "Apple",
+        "meaning": "A fruit",
+        "example_sentence": "I eat an apple."
+    }}
+    """
+
+    instruction = """
+    You are a friendly English teacher for children aged 6 to 12.
+    Choose simple and useful English words.
+    Return only valid JSON.
+    """
+
+    result = generate_json(prompt, instruction)
+
+    word = result.get("word")
+
+    if not isinstance(word, str) or not word.strip():
+        raise RuntimeError("Gemini did not generate a valid word.")
+
+    return {
+        "word": word.strip(),
+        "meaning": str(result.get("meaning", "")),
+        "example_sentence": str(
+            result.get("example_sentence", "")
+        )
+    }
+
+
+# ==========================================
+# EVALUATE THE STUDENT'S VOICE
+# ==========================================
+
+def evaluate_pronunciation_audio(
+    audio_bytes,
+    mime_type,
+    target_word,
+    level="beginner"
+):
+    """Evaluate the real audio recording using Gemini."""
+
+    if not audio_bytes:
+        raise ValueError("The audio recording is empty.")
+
+    if len(audio_bytes) > 5 * 1024 * 1024:
+        raise ValueError("The audio recording is too large.")
+
+    allowed_mime_types = {
+        "audio/webm",
+        "audio/ogg",
+        "audio/mp4",
+        "audio/wav",
+        "audio/mpeg",
+        "audio/aac"
+    }
+
+    if mime_type not in allowed_mime_types:
+        raise ValueError("Unsupported audio format.")
+
+    if not target_word:
+        raise ValueError("The target word is missing.")
+
+    audio_part = types.Part.from_bytes(
+        data=audio_bytes,
+        mime_type=mime_type
+    )
+
+    prompt = f"""
+    Listen to the attached audio recording.
+
+    Target English word: {target_word}
+    Student level: {level}
+
+    Evaluate whether the student pronounced the target word.
+
+    Return only this JSON:
+
+    {{
+        "recognized_word": "Apple",
+        "score": 90,
+        "pronunciation_ok": true,
+        "feedback": "Excellent work!",
+        "correction_tip": "Pronounce the final sound clearly.",
+        "encouragement": "Keep practicing!"
+    }}
+
+    Rules:
+    - Evaluate the actual audio.
+    - Accept understandable pronunciation.
+    - Do not penalize small accent differences.
+    - If speech is unclear, say that the student should try again.
+    - Never invent what the student said.
+    - Score must be between 0 and 100.
+    """
+
+    instruction = """
+    You are a patient English pronunciation teacher
+    for children aged 6 to 12.
+
+    Analyze the real audio recording.
+    Give short and encouraging feedback in simple English.
+    Return only valid JSON.
+    """
+
+    client = get_gemini_client()
+
+    response = client.models.generate_content(
+        model=MODEL_NAME,
+        contents=[
+            prompt,
+            audio_part
+        ],
+        config=types.GenerateContentConfig(
+            system_instruction=instruction,
+            response_mime_type="application/json"
+        )
+    )
+
+    if not response.text:
+        raise RuntimeError("Gemini returned an empty response.")
+
+    try:
+        result = json.loads(response.text)
+    except json.JSONDecodeError as error:
+        raise RuntimeError("Invalid JSON returned by Gemini.") from error
+
+    result["score"] = max(
+        0,
+        min(100, int(float(result.get("score", 0))))
+    )
+
+    result["pronunciation_ok"] = bool(
+        result.get("pronunciation_ok", False)
+    )
+
+    return result

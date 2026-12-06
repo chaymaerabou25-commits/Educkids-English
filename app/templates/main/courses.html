@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>English Courses - EduKids</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/kids.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="kids-page">
+    <div class="kids-container">
+
+        <header class="kids-navbar">
+
+            <a href="{{ url_for('dashboard') }}" class="kids-logo">
+                🌈 EduKids English
+            </a>
+
+            <div class="user-info">
+                <span>👋 {{ user }}</span>
+
+                <a href="{{ url_for('logout') }}"
+                   class="kids-nav-link">
+                    Logout
+                </a>
+            </div>
+
+        </header>
+
+
+        <section class="kids-hero">
+
+            <h1>Welcome to English Courses! 📚</h1>
+
+            <p>
+                Learn English step by step with fun lessons
+                and interesting activities.
+            </p>
+
+        </section>
+
+
+        <section class="voice-card">
+
+            <div class="voice-mascot">
+                📖
+            </div>
+
+            <h2>Your Learning Journey Starts Here!</h2>
+
+            <p>
+                Your English lessons, vocabulary and learning
+                activities will be organized here.
+            </p>
+
+            <p>
+                Get ready to discover new words and improve
+                your English!
+            </p>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="kids-btn kids-btn-primary">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,3 +1,130 @@
-<a href="{{ url_for('oral_quiz') }}">
-    Play AI Oral Quiz
-</a>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduKids English - Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/kids.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="kids-page">
+    <div class="kids-container">
+
+        <!-- NAVIGATION -->
+        <header class="kids-navbar">
+
+            <a href="{{ url_for('dashboard') }}" class="kids-logo">
+                🌈 EduKids English
+            </a>
+
+            <div class="user-info">
+                <span>👋 Hello, {{ user }}!</span>
+
+                <a href="{{ url_for('logout') }}"
+                   class="kids-nav-link">
+                    Logout
+                </a>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="kids-hero">
+
+            <h1>Hello {{ user }}! 🎉</h1>
+
+            <p>
+                Welcome to your English learning adventure!
+                Are you ready to learn, speak and play?
+            </p>
+
+            <strong>⭐ Learn something new every day!</strong>
+
+        </section>
+
+
+        <!-- MAIN CHOICES -->
+        <section>
+
+            <h2 class="kids-section-title">
+                What would you like to do today?
+            </h2>
+
+            <p class="kids-section-subtitle">
+                Choose your favorite activity and start learning English.
+            </p>
+
+
+            <div class="choice-grid">
+
+                <!-- COURSES CARD -->
+                <a href="{{ url_for('courses_home') }}"
+                   class="choice-card choice-card--courses">
+
+                    <div class="choice-icon">
+                        📚
+                    </div>
+
+                    <h2>English Courses</h2>
+
+                    <p>
+                        Discover English lessons, learn new words
+                        and improve your language skills.
+                    </p>
+
+                    <span class="kids-btn kids-btn-primary">
+                        Explore Courses →
+                    </span>
+
+                </a>
+
+
+                <!-- GAMES CARD -->
+                <a href="{{ url_for('games_home') }}"
+                   class="choice-card choice-card--games">
+
+                    <div class="choice-icon">
+                        🎮
+                    </div>
+
+                    <h2>AI Learning Games</h2>
+
+                    <p>
+                        Play fun voice games with your AI English teacher.
+                        Listen, speak and improve your English!
+                    </p>
+
+                    <span class="kids-btn kids-btn-yellow">
+                        Play Games →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer style="text-align:center; padding:35px 0; color:#77839c;">
+            Made with ❤️ for young English learners
+        </footer>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ game.title }} | EduKids English</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/kids.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="kids-page">
+    <div class="kids-container">
+
+        <header class="kids-navbar">
+
+            <a href="{{ url_for('dashboard') }}" class="kids-logo">
+                🌈 EduKids English
+            </a>
+
+            <div class="user-info">
+                <span>👋 {{ user }}</span>
+
+                <a href="{{ url_for('games_home') }}"
+                   class="kids-nav-link">
+                    Back to Games
+                </a>
+            </div>
+
+        </header>
+
+
+        {% if game_slug == "pronunciation" %}
+
+        <main class="voice-card"
+              id="pronunciation-app"
+              data-start-url="{{ url_for('start_pronunciation') }}"
+              data-evaluate-url="{{ url_for('evaluate_pronunciation') }}">
+
+            <div class="voice-mascot">🎤</div>
+
+            <h2>AI Pronunciation</h2>
+
+            <p>
+                Listen to your AI teacher and repeat the word.
+                Let's practice English together!
+            </p>
+
+
+            <!-- SETTINGS -->
+            <section id="setup-panel">
+
+                <h3>Choose your activity</h3>
+
+                <label class="voice-label" for="topic">
+                    Choose a topic
+                </label>
+
+                <select id="topic" class="voice-select">
+                    <option value="Animals">Animals 🐶</option>
+                    <option value="Food">Food 🍎</option>
+                    <option value="School">School 🎒</option>
+                    <option value="Colors">Colors 🌈</option>
+                    <option value="Everyday English">Everyday English ⭐</option>
+                </select>
+
+                <label class="voice-label" for="level">
+                    Choose your level
+                </label>
+
+                <select id="level" class="voice-select">
+                    <option value="beginner">Beginner</option>
+                    <option value="elementary">Elementary</option>
+                    <option value="intermediate">Intermediate</option>
+                </select>
+
+                <button type="button"
+                        id="generate-word"
+                        class="kids-btn kids-btn-primary">
+                    Start My Pronunciation Game 🚀
+                </button>
+
+            </section>
+
+
+            <!-- WORD ACTIVITY -->
+            <section id="activity-panel" hidden>
+
+                <p>Listen carefully to this word:</p>
+
+                <div class="pronunciation-word"
+                     id="target-word">
+                    Apple
+                </div>
+
+                <p id="example-instruction">
+                    Listen first, then repeat the word.
+                </p>
+
+                <button type="button"
+                        id="speak-word"
+                        class="kids-btn kids-btn-yellow">
+                    🔊 Listen to the Word
+                </button>
+
+                <div class="voice-feedback"
+                     id="record-status"
+                     aria-live="polite">
+                    Your AI teacher is ready!
+                </div>
+
+                <button type="button"
+                        id="record-button"
+                        class="voice-button"
+                        disabled
+                        aria-label="Start or stop recording">
+                    🎙️
+                </button>
+
+                <p>Press the microphone to record your voice.</p>
+
+                <div id="feedback-panel" hidden>
+
+                    <div class="result-stars">⭐ 🌟 ⭐</div>
+
+                    <h3>Your pronunciation result</h3>
+
+                    <div class="result-score" id="pronunciation-score">
+                        0/100
+                    </div>
+
+                    <p id="pronunciation-feedback"
+                       aria-live="polite"></p>
+
+                    <div class="voice-feedback">
+
+                        <strong>💡 Teacher's tip:</strong>
+
+                        <p id="correction-tip"></p>
+
+                        <strong>Encouragement:</strong>
+
+                        <p id="encouragement"></p>
+
+                        <p>
+                            <strong>Meaning:</strong>
+                            <span id="word-meaning"></span>
+                        </p>
+
+                        <p>
+                            <strong>Example:</strong>
+                            <span id="word-example"></span>
+                        </p>
+
+                    </div>
+
+                    <div class="voice-actions">
+
+                        <button type="button"
+                                id="retry-button"
+                                class="kids-btn kids-btn-yellow">
+                            🔄 Try Again
+                        </button>
+
+                        <button type="button"
+                                id="next-word"
+                                class="kids-btn kids-btn-primary">
+                            Next Word →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <p id="game-status"
+               class="voice-status"
+               role="status"
+               aria-live="polite">
+                Ready to learn English?
+            </p>
+
+        </main>
+
+        {% else %}
+
+        <main class="voice-card">
+
+            <div class="voice-mascot">
+                {{ game.emoji }}
+            </div>
+
+            <h2>{{ game.title }}</h2>
+
+            <p>{{ game.subtitle }}</p>
+
+            <div class="voice-feedback">
+                {{ game.description }}
+            </div>
+
+            <p class="voice-status">
+                Your AI teacher will be ready soon!
+            </p>
+
+        </main>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% if game_slug == "pronunciation" %}
+<script src="{{ url_for('static', filename='js/voice.js') }}"
+        defer></script>
+{% endif %}
+
+</body>
+</html>

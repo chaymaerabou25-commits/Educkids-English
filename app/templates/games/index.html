@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Games - EduKids English</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/kids.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="kids-page">
+    <div class="kids-container">
+
+        <header class="kids-navbar">
+
+            <a href="{{ url_for('dashboard') }}" class="kids-logo">
+                🌈 EduKids English
+            </a>
+
+            <div class="user-info">
+                <span>👋 {{ user }}</span>
+
+                <a href="{{ url_for('logout') }}"
+                   class="kids-nav-link">
+                    Logout
+                </a>
+            </div>
+
+        </header>
+
+
+        <section class="kids-hero">
+
+            <h1>Let's Play and Learn! 🎮</h1>
+
+            <p>
+                Meet your AI English teacher!
+                Choose a game, listen carefully and use your voice
+                to complete each activity.
+            </p>
+
+            <strong>🎤 Speak English. Have fun. Learn more!</strong>
+
+        </section>
+
+
+        <section>
+
+            <h2 class="kids-section-title">
+                Choose Your Game ⭐
+            </h2>
+
+            <p class="kids-section-subtitle">
+                Three adventures are waiting for you!
+            </p>
+
+
+            <div class="game-grid">
+
+                <!-- GAME 1 -->
+                <article class="game-card">
+
+                    <div class="game-icon game-icon--blue">
+                        🎤
+                    </div>
+
+                    <span class="game-card-tag">
+                        SPEAKING
+                    </span>
+
+                    <h3>AI Pronunciation</h3>
+
+                    <p>
+                        Listen to the AI teacher, repeat the words
+                        and improve your English pronunciation.
+                    </p>
+
+                    <a href="{{ url_for('voice_game', game_slug='pronunciation') }}"
+                       class="kids-btn kids-btn-primary">
+                        Start Game →
+                    </a>
+
+                </article>
+
+
+                <!-- GAME 2 -->
+                <article class="game-card">
+
+                    <div class="game-icon game-icon--yellow">
+                        🎓
+                    </div>
+
+                    <span class="game-card-tag">
+                        ORAL QUESTIONS
+                    </span>
+
+                    <h3>AI Oral Quiz</h3>
+
+                    <p>
+                        Answer fun questions orally.
+                        Your AI teacher listens and corrects your answers.
+                    </p>
+
+                    <a href="{{ url_for('voice_game', game_slug='oral-quiz') }}"
+                       class="kids-btn kids-btn-yellow">
+                        Start Game →
+                    </a>
+
+                </article>
+
+
+                <!-- GAME 3 -->
+                <article class="game-card">
+
+                    <div class="game-icon game-icon--green">
+                        🎧
+                    </div>
+
+                    <span class="game-card-tag">
+                        LISTENING & WORDS
+                    </span>
+
+                    <h3>AI Vocabulary & Listening</h3>
+
+                    <p>
+                        Listen to English words and sentences,
+                        discover their meanings and answer orally.
+                    </p>
+
+                    <a href="{{ url_for('voice_game', game_slug='vocabulary-listening') }}"
+                       class="kids-btn kids-btn-green">
+                        Start Game →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <div style="text-align:center; margin-top:35px;">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="kids-nav-link">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
