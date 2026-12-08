@@ -1,6 +1,7 @@
-
 import os
 import json
+import re
+from functools import lru_cache
 from functools import lru_cache
 
 from dotenv import load_dotenv
@@ -9,7 +10,11 @@ from google.genai import types
 
 # Charger les variables du fichier .env situé à la racine du projet
 load_dotenv()
+def _norm(text):
+    return re.sub(r"[^a-z]", "", str(text).lower())
 
+
+MIN_SCORE = {"beginner": 75, "elementary": 80, "intermediate": 85}
 MODEL_NAME = os.getenv(
     "GEMINI_MODEL",
     "gemini-3.5-flash-lite"
@@ -195,11 +200,34 @@ def evaluate_oral_answer(
 # GAME 1: AI PRONUNCIATION
 # ==========================================
 
-def generate_pronunciation_activity(
-    topic="Everyday English",
-    level="beginner",
-    age=8
-):
+def generate_pronunciation_activity(word, level="beginner", age=8):
+    """Explain the chosen word for a pronunciation game."""
+
+    prompt = f"""
+    Create one pronunciation activity for a child aged {age}.
+    English level: {level}
+    The word is: {word}
+
+    Return only this JSON:
+
+    {{
+        "meaning": "a short simple meaning",
+        "example_sentence": "a short simple sentence using the word"
+    }}
+    """
+
+    instruction = """
+    You are a friendly English teacher for children aged 6 to 12.
+    Use simple words. Return only valid JSON.
+    """
+
+    result = generate_json(prompt, instruction)
+
+    return {
+        "word": word,
+        "meaning": str(result.get("meaning", "")),
+        "example_sentence": str(result.get("example_sentence", ""))
+    }
     """Generate an English word for pronunciation practice."""
 
     prompt = f"""
@@ -344,8 +372,9 @@ def evaluate_pronunciation_audio(
         min(100, int(float(result.get("score", 0))))
     )
 
-    result["pronunciation_ok"] = bool(
-        result.get("pronunciation_ok", False)
-    )
+    heard_ok = _norm(result.get("recognized_word")) == _norm(target_word)
+    result["pronunciation_ok"] = heard_ok and result["score"] >= MIN_SCORE.get(level, 80)
+    if not heard_ok:
+        result["score"] = min(result["score"], 40)
 
     return result

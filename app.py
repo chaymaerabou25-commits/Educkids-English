@@ -21,7 +21,7 @@ from app.services.ai_service import (
     generate_pronunciation_activity,
     evaluate_pronunciation_audio
 )
-
+from app.services.word_bank import pick_word
 # ==========================================
 # FLASK CONFIGURATION
 # ==========================================
@@ -199,12 +199,16 @@ def start_pronunciation():
         return jsonify({"error": "Age must be between 6 and 12."}), 400
 
     try:
+        recent = session.get("recent_words", [])
+        word = pick_word(level, topic, recent)
+
         activity = generate_pronunciation_activity(
-            topic=topic,
+            word=word,
             level=level,
             age=age
         )
 
+        session["recent_words"] = (recent + [word])[-10:]
         session["pronunciation_activity"] = activity
         session["pronunciation_level"] = level
 
