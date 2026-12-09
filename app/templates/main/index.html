@@ -1,130 +1,158 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>EduKids English - Dashboard</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/kids.css') }}">
+    <title>EduKids English - My Learning World</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
           rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
 </head>
 
 <body>
+<div class="dashboard">
 
-<div class="kids-page">
-    <div class="kids-container">
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+            <span class="brand-icon">🌈</span>
+            <span>EduKids<span class="brand-blue">English</span></span>
+        </a>
 
-        <!-- NAVIGATION -->
-        <header class="kids-navbar">
+        <nav class="main-nav">
+            <a class="nav-link active" href="{{ url_for('dashboard') }}">Home</a>
+            <a class="nav-link" href="{{ url_for('courses_home') }}">Lessons</a>
+            <a class="nav-link" href="{{ url_for('games_home') }}">Games</a>
+        </nav>
 
-            <a href="{{ url_for('dashboard') }}" class="kids-logo">
-                🌈 EduKids English
-            </a>
+        <div class="profile-area">
+            <div class="profile-avatar">👧</div>
+            <span class="profile-name">{{ user }}</span>
+            <a class="logout-link" href="{{ url_for('logout') }}">Log out</a>
+        </div>
+    </header>
 
-            <div class="user-info">
-                <span>👋 Hello, {{ user }}!</span>
+    <main class="main-content">
 
-                <a href="{{ url_for('logout') }}"
-                   class="kids-nav-link">
-                    Logout
+        <section class="welcome-panel">
+            <div class="welcome-copy">
+                <span class="eyebrow">YOUR ENGLISH ADVENTURE STARTS HERE</span>
+                <h1>Hello, <span>{{ user }}</span>!</h1>
+                <p>
+                    Are you ready for a wonderful adventure?
+                    Learn new words, speak English and have fun every day!
+                </p>
+                <a href="{{ url_for('courses_home') }}" class="primary-button">
+                    Let's start learning <span>→</span>
                 </a>
+                <div class="welcome-note">⭐ Every little step makes you stronger!</div>
             </div>
 
-        </header>
-
-
-        <!-- WELCOME SECTION -->
-        <section class="kids-hero">
-
-            <h1>Hello {{ user }}! 🎉</h1>
-
-            <p>
-                Welcome to your English learning adventure!
-                Are you ready to learn, speak and play?
-            </p>
-
-            <strong>⭐ Learn something new every day!</strong>
-
+            <div class="mascot-scene">
+                <div class="scene-cloud cloud-one"></div>
+                <div class="scene-cloud cloud-two"></div>
+                <img
+                    src="{{ url_for('static', filename='images/edukids-mascots.png') }}"
+                    alt="EduKids animal friends: fox, lion, panda and bunny"
+                    class="mascots-image">
+                <div class="mascot-caption">Your new friends are waiting!</div>
+            </div>
         </section>
 
+        <section class="stats-grid" aria-label="Learning information">
+            <article class="stat-card stars-card">
+                <div class="stat-icon">⭐</div>
+                <div>
+                    <span class="stat-label">MY STARS</span>
+                    <strong>Ready to shine!</strong>
+                    <small>Complete activities to earn stars</small>
+                </div>
+            </article>
 
-        <!-- MAIN CHOICES -->
-        <section>
+            <article class="stat-card streak-card">
+                <div class="stat-icon">🔥</div>
+                <div>
+                    <span class="stat-label">DAY STREAK</span>
+                    <strong>Start today!</strong>
+                    <small>Practice a little every day</small>
+                </div>
+            </article>
 
-            <h2 class="kids-section-title">
-                What would you like to do today?
-            </h2>
+            <article class="stat-card level-card">
+                <div class="stat-icon">🏆</div>
+                <div>
+                    <span class="stat-label">MY JOURNEY</span>
+                    <strong>English Explorer</strong>
+                    <small>Your adventure begins here</small>
+                </div>
+            </article>
+        </section>
 
-            <p class="kids-section-subtitle">
-                Choose your favorite activity and start learning English.
-            </p>
+        <section class="journey-card">
+            <div class="journey-heading">
+                <div>
+                    <span class="eyebrow">KEEP GOING!</span>
+                    <h2>Your learning journey</h2>
+                </div>
+                <span class="journey-badge">🌱 Beginner</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+            <p>Complete your first lesson to begin your progress!</p>
+        </section>
 
+        <section class="activities-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">CHOOSE YOUR ADVENTURE</span>
+                    <h2>What shall we do today?</h2>
+                </div>
+                <span class="sparkle">✦ ✧ ✦</span>
+            </div>
 
-            <div class="choice-grid">
-
-                <!-- COURSES CARD -->
+            <div class="activities-grid">
                 <a href="{{ url_for('courses_home') }}"
-                   class="choice-card choice-card--courses">
-
-                    <div class="choice-icon">
-                        📚
+                   class="activity-card lessons-card">
+                    <div class="activity-art book-art">
+                        <span class="art-star star-a">✦</span>
+                        <span class="big-art-icon">📚</span>
+                        <span class="art-star star-b">★</span>
                     </div>
-
-                    <h2>English Courses</h2>
-
-                    <p>
-                        Discover English lessons, learn new words
-                        and improve your language skills.
-                    </p>
-
-                    <span class="kids-btn kids-btn-primary">
-                        Explore Courses →
-                    </span>
-
+                    <div class="activity-content">
+                        <span class="activity-tag">LEARN SOMETHING NEW</span>
+                        <h3>English Lessons</h3>
+                        <p>Discover letters, colors, animals and many new words.</p>
+                        <span class="activity-button">Explore lessons <b>→</b></span>
+                    </div>
                 </a>
 
-
-                <!-- GAMES CARD -->
                 <a href="{{ url_for('games_home') }}"
-                   class="choice-card choice-card--games">
-
-                    <div class="choice-icon">
-                        🎮
+                   class="activity-card games-card">
+                    <div class="activity-art game-art">
+                        <span class="art-star star-a">✦</span>
+                        <span class="big-art-icon">🎮</span>
+                        <span class="art-star star-b">★</span>
                     </div>
-
-                    <h2>AI Learning Games</h2>
-
-                    <p>
-                        Play fun voice games with your AI English teacher.
-                        Listen, speak and improve your English!
-                    </p>
-
-                    <span class="kids-btn kids-btn-yellow">
-                        Play Games →
-                    </span>
-
+                    <div class="activity-content">
+                        <span class="activity-tag">PLAY AND PRACTICE</span>
+                        <h3>AI Learning Games</h3>
+                        <p>Listen, speak and play with your AI English teacher.</p>
+                        <span class="activity-button">Play games <b>→</b></span>
+                    </div>
                 </a>
-
             </div>
-
         </section>
 
+    </main>
 
-        <!-- FOOTER -->
-        <footer style="text-align:center; padding:35px 0; color:#77839c;">
-            Made with ❤️ for young English learners
-        </footer>
-
-    </div>
+    <footer class="page-footer">
+        Made with <span>♥</span> for young English learners
+    </footer>
 </div>
-
 </body>
 </html>
