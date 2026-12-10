@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Map - EduKids English</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kids.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="universe-bg">
+<div class="kids-page">
+    <div class="kids-container">
+        <header class="kids-navbar">
+            <a href="{{ url_for('dashboard') }}" class="kids-logo">🌴 EduKids Adventure</a>
+            <div class="hud-pills">
+                <span class="pill-badge">⭐ {{ state.user.stars }}</span>
+                <span class="pill-badge">🪙 {{ state.user.coins }}</span>
+                <a href="{{ url_for('dashboard') }}" class="kids-btn kids-btn-primary">🏠 Home</a>
+            </div>
+        </header>
+
+        <div class="kids-hero">
+            <h1>🗺️ Your Learning Adventure Map</h1>
+            <p>Progress: <strong>{{ state.completed_levels }} / {{ state.total_levels }}</strong> levels completed • Level: <strong>{{ state.user.cefr_level }}</strong></p>
+        </div>
+
+        {% for world in state.worlds %}
+        <section class="world-board world-board--{{ world.theme }}">
+            <div class="world-header">
+                <div>
+                    <h2>{{ world.name }}</h2>
+                    <p>{{ world.subtitle }}</p>
+                </div>
+                <span class="pill-badge">🎁 World Bonus: +{{ world.reward_coins }} 🪙</span>
+            </div>
+
+            <div class="candy-path">
+                {% for lvl in world.levels %}
+                <div class="candy-node-row" style="--offset: {{ lvl.x }}%;">
+                    {% if lvl.unlocked %}
+                    <a href="{{ url_for('voice_game', game_slug=lvl.game, topic=lvl.topic, level=lvl.difficulty, node=lvl.code) }}"
+                       class="candy-node {% if lvl.completed %}is-done{% else %}is-current{% endif %} {% if lvl.boss %}is-boss{% endif %}">
+                        <span class="node-icon">{{ lvl.icon }}</span>
+                        <span class="node-num">Level {{ lvl.number }}</span>
+                        <strong>{{ lvl.title }}</strong>
+                        <span class="node-stars">
+                            {% for s in range(3) %}{% if s < lvl.stars %}⭐{% else %}☆{% endif %}{% endfor %}
+                        </span>
+                    </a>
+                    {% else %}
+                    <div class="candy-node is-locked {% if lvl.boss %}is-boss{% endif %}">
+                        <span class="node-icon">🔒</span>
+                        <span class="node-num">Level {{ lvl.number }}</span>
+                        <strong>{{ lvl.title }}</strong>
+                        <small>Locked</small>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>

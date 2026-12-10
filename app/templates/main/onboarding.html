@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Adventure - EduKids English</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kids.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="universe-bg">
+<div class="kids-page">
+    <div class="kids-container">
+        <header class="kids-navbar">
+            <a href="{{ url_for('dashboard') }}" class="kids-logo">🌴 EduKids Adventure</a>
+            <span class="pill-badge">👋 {{ user }}</span>
+        </header>
+
+        {% if result %}
+        <section class="game-panel-card" style="text-align:center;">
+            <div style="font-size:4.5rem;">🎉🏆🎉</div>
+            <h1>Your English Adventure Level!</h1>
+            <div class="level-pill-big">{{ result.cefr }}</div>
+            <p style="font-size:1.15rem; max-width:600px; margin:14px auto;">{{ result.summary }}</p>
+
+            <div class="stats-row" style="max-width:650px; margin:24px auto;">
+                {% for skill, val in result.skill_scores.items() %}
+                <div class="stat-box">
+                    <div style="text-transform:capitalize; font-weight:800;">{{ skill }}</div>
+                    <div style="font-size:1.5rem; font-weight:900; color:#3A86FF;">{{ val }}%</div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <a href="{{ url_for('learning_map') }}" class="kids-btn kids-btn-green" style="font-size:1.2rem; padding:16px 32px;">
+                🗺️ Enter My Learning Map →
+            </a>
+        </section>
+        {% else %}
+        <form method="POST">
+            <section class="game-panel-card">
+                <h1>Step 1: Choose Your 3D Hero! 🦁🤖🦖</h1>
+                <p>Pick your adventure companion. You can customize accessories later!</p>
+                <div class="avatar-grid">
+                    {% for av in avatars if av.unlock_cost == 0 %}
+                    <label class="avatar-option">
+                        <input type="radio" name="avatar_id" value="{{ av.id }}" {% if loop.first %}checked{% endif %}>
+                        <div class="avatar-card-inner" style="background:{{ av.bg }}; border-color:{{ av.color }};">
+                            <div class="avatar-3d-orb" style="background:{{ av.color }};">{{ av.emoji }}</div>
+                            <strong>{{ av.name }}</strong>
+                            <small>{{ av.personality }}</small>
+                        </div>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <div style="margin-top:20px;">
+                    <label class="voice-label">Helper language for explanations:</label>
+                    <select name="native_language" class="voice-select">
+                        <option value="fr" selected>Français 🇫🇷</option>
+                        <option value="en">English Only 🇬🇧</option>
+                        <option value="es">Español 🇪🇸</option>
+                        <option value="ar">العربية 🇲🇦</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="game-panel-card" style="margin-top:24px;">
+                <h2>Step 2: Quick English Placement Quest 🎯</h2>
+                <p>Answer these 8 fun questions so we can build your personalized Candy & Jungle map!</p>
+
+                {% for q in questions %}
+                <div class="placement-q-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <strong>{{ loop.index }}. {{ q.prompt }}</strong>
+                        {% if q.audio %}
+                        <button type="button" class="kids-btn kids-btn-yellow" onclick="speakPrompt('{{ q.audio }}')">
+                            🔊 Listen
+                        </button>
+                        {% endif %}
+                    </div>
+                    <div class="placement-options">
+                        {% for opt in q.options %}
+                        <label class="opt-pill">
+                            <input type="radio" name="{{ q.id }}" value="{{ loop.index0 }}" required>
+                            <span>{{ opt }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="kids-btn kids-btn-green" style="width:100%; font-size:1.2rem; margin-top:20px;">
+                    🚀 Discover My Level & Unlock My Map!
+                </button>
+            </section>
+        </form>
+        {% endif %}
+    </div>
+</div>
+<script>
+function speakPrompt(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>

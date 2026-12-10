@@ -23,6 +23,7 @@ from app.services.ai_service import (
 )
 from app.services.word_bank import pick_word
 from app.quiz_routes import register_quiz_routes
+from app.reading_routes import register_reading_routes
 # ==========================================
 # FLASK CONFIGURATION
 # ==========================================
@@ -36,7 +37,7 @@ app = Flask(
 app.secret_key = "edukids_secret_key_2026"
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 register_quiz_routes(app)
-
+register_reading_routes(app)
 # ==========================================
 # 1. LOGIN AND REGISTRATION
 # ==========================================

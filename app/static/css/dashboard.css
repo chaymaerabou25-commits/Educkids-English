@@ -635,3 +635,6 @@ a {
         display: none;
     }
 }
+body, button, select {
+    font-family: "Fredoka", sans-serif;
+}

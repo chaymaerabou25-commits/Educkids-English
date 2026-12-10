@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reward Shop - EduKids English</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/kids.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="universe-bg">
+<div class="kids-page">
+    <div class="kids-container">
+        <header class="kids-navbar">
+            <a href="{{ url_for('dashboard') }}" class="kids-logo">🌴 EduKids Adventure</a>
+            <div class="hud-pills">
+                <span class="pill-badge">🪙 {{ state.user.coins }} Coins</span>
+                <a href="{{ url_for('dashboard') }}" class="kids-btn kids-btn-primary">🏠 Home</a>
+            </div>
+        </header>
+
+        {% if message %}
+        <div class="voice-feedback" style="background:#d3f9d8; font-weight:900; margin-bottom:20px;">🎉 {{ message }}</div>
+        {% endif %}
+
+        <section class="game-panel-card" style="text-align:center;">
+            <div class="avatar-showcase" style="background:{{ state.avatar.bg }}; border-color:{{ state.avatar.color }};">
+                <span class="acc-overlay">{{ state.accessory.emoji if state.accessory.id != 'none' else '' }}</span>
+                <span style="font-size:4.5rem;">{{ state.avatar.emoji }}</span>
+            </div>
+            <h2>{{ state.avatar.name }}</h2>
+            <p>{{ state.avatar.personality }} • Equipped: <strong>{{ state.accessory.name }}</strong></p>
+        </section>
+
+        <h2 class="kids-section-title">🎩 Avatar Accessories</h2>
+        <div class="game-grid">
+            {% for acc in accessories %}
+            <form method="POST" class="game-card" style="text-align:center;">
+                <input type="hidden" name="action" value="accessory">
+                <input type="hidden" name="item_id" value="{{ acc.id }}">
+                <div style="font-size:3rem;">{{ acc.emoji }}</div>
+                <h3>{{ acc.name }}</h3>
+                {% if acc.id in state.unlocked_accessories %}
+                    <button type="submit" class="kids-btn kids-btn-green">
+                        {% if state.accessory.id == acc.id %}✅ Equipped{% else %}Equip{% endif %}
+                    </button>
+                {% else %}
+                    <button type="submit" class="kids-btn kids-btn-yellow">Buy for {{ acc.cost }} 🪙</button>
+                {% endif %}
+            </form>
+            {% endfor %}
+        </div>
+
+        <h2 class="kids-section-title">🦸 Switch or Unlock Heroes</h2>
+        <div class="game-grid">
+            {% for av in avatars %}
+            <form method="POST" class="game-card" style="text-align:center;">
+                <input type="hidden" name="action" value="avatar">
+                <input type="hidden" name="item_id" value="{{ av.id }}">
+                <div style="font-size:3.2rem;">{{ av.emoji }}</div>
+                <h3>{{ av.name }}</h3>
+                <p>{{ av.personality }}</p>
+                {% if av.id in state.unlocked_avatars %}
+                    <button type="submit" class="kids-btn kids-btn-primary">
+                        {% if state.avatar.id == av.id %}⭐ Active Hero{% else %}Select Hero{% endif %}
+                    </button>
+                {% else %}
+                    <button type="submit" class="kids-btn kids-btn-yellow">Unlock ({{ av.unlock_cost }} 🪙)</button>
+                {% endif %}
+            </form>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+</body>
+</html>
