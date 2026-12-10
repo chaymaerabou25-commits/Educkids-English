@@ -1,5 +1,7 @@
 
 import sqlite3
+import os
+import json
 
 from flask import (
     Flask,
@@ -10,7 +12,8 @@ from flask import (
     session,
     jsonify
 )
-
+from google import genai
+from dotenv import load_dotenv
 from werkzeug.security import (
     generate_password_hash,
     check_password_hash
@@ -32,6 +35,11 @@ app = Flask(
     __name__,
     template_folder="app/templates",
     static_folder="app/static"
+)
+load_dotenv()
+
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
 )
 
 app.secret_key = "edukids_secret_key_2026"
@@ -370,6 +378,41 @@ def logout():
 # RUN FLASK
 # ==========================================
 
+
+@app.route("/api/generate-lesson", methods=["POST"])
+def generate_lesson():
+    try:
+        data = request.get_json() or {}
+
+        level = data.get("level", "beginner")
+        topic = data.get("topic", "animals")
+
+        prompt = f"""
+        You are a friendly English teacher for children.
+        Create one original English lesson.
+        Level: {level}
+        Topic: {topic}
+
+        Return ONLY valid JSON with these keys:
+        sentence: a short English sentence
+        question: a question about the sentence
+        answers: an array of exactly 3 possible answers
+        correct_answer: the correct answer
+        """
+
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+            config={"response_mime_type": "application/json"}
+        )
+
+        lesson = json.loads(response.text)
+
+        return jsonify(lesson)
+
+    except Exception as e:
+        app.logger.exception("Lesson generation failed")
+        return jsonify({"error": str(e)}), 500
 if __name__ == "__main__":
 
     app.run(debug=True)

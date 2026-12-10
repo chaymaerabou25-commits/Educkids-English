@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduKids - Learn with Foxy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
+</head>
+<body>
+
+<div class="lesson-container">
+
+    <header class="topbar">
+        <h2>🦊 EduKids English</h2>
+        <span class="level">⭐ Level 1</span>
+    </header>
+
+    <section class="teacher">
+        <div class="fox">🦊</div>
+        <div class="speech">
+            <h2>Hello, little learner!</h2>
+            <p>I'm Foxy, your English teacher. Let's learn together!</p>
+        </div>
+    </section>
+
+    <h1 class="lesson-title">Listen, Read & Answer!</h1>
+    <p class="subtitle">Listen carefully, read the sentence and answer.</p>
+
+    <section class="sentence-card">
+        <span class="tag">YOUR NEW SENTENCE</span>
+        <p id="sentence">
+            The little rabbit is eating a big red apple.
+        </p>
+
+        <button class="listen-btn" onclick="listenSentence()">
+            🔊 Listen to Foxy
+        </button>
+    </section>
+
+    <section class="question-card">
+        <h2>🧠 Let's check your understanding!</h2>
+        <p id="question">What is the rabbit eating?</p>
+
+        <div id="answers" class="answers"></div>
+        <p id="feedback"></p>
+    </section>
+
+    <button class="new-btn" onclick="generateSentence()">
+        ✨ Give me a new sentence!
+    </button>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/lesson.js') }}"></script>
+</body>
+</html>
