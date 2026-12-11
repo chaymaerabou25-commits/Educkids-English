@@ -1,130 +1,98 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
+{% set active_page = "games" %}
+{% block title %}{{ game.title }}{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block content %}
+<div id="quiz-app"
+     data-kind="{{ game_slug }}"
+     data-mode="{{ game.mode }}"
+     data-start-url="{{ url_for('quiz_start_' ~ game_slug.replace('-', '_')) }}"
+     data-answer-url="{{ url_for('quiz_answer_' ~ game_slug.replace('-', '_')) }}">
 
-    <title>{{ game.title }} | EduKids English</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/kids.css') }}">
-
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
-          rel="stylesheet">
-
-    <style>
-        .quiz-options { display: grid; gap: 10px; margin: 16px 0; }
-        .quiz-options button { text-align: left; }
-        .quiz-progress { background: #e1e7f3; height: 10px; border-radius: 10px; overflow: hidden; margin: 10px 0 18px; }
-        .quiz-progress div { background: #4169c1; height: 100%; width: 0; transition: width .3s; }
-        .quiz-question { font-size: 1.4rem; font-weight: 800; margin: 14px 0; }
-        .quiz-row { display: flex; gap: 8px; margin-top: 12px; }
-        .quiz-row input { flex: 1; padding: 12px; border: 2px solid #ccd3df; border-radius: 12px; font-size: 1rem; }
-        .quiz-ok { color: #1c8a3d; } .quiz-bad { color: #c0392b; }
-        .quiz-review p { margin: 6px 0; text-align: left; }
-        .quiz-badge { font-size: .8rem; opacity: .7; }
-    </style>
-</head>
-
-<body>
-
-<div class="kids-page">
-    <div class="kids-container">
-
-        <header class="kids-navbar">
-            <a href="{{ url_for('dashboard') }}" class="kids-logo">🌈 EduKids English</a>
-            <div class="user-info">
-                <span>👋 {{ user }}</span>
-                <a href="{{ url_for('games_home') }}" class="kids-nav-link">Back to Games</a>
-            </div>
-        </header>
-
-        <main class="voice-card"
-              id="quiz-app"
-              data-kind="{{ game_slug }}"
-              data-mode="{{ game.mode }}"
-              data-start-url="{{ url_for('quiz_start_' ~ game_slug.replace('-', '_')) }}"
-              data-answer-url="{{ url_for('quiz_answer_' ~ game_slug.replace('-', '_')) }}">
-
-            <div class="voice-mascot">{{ game.emoji }}</div>
-            <h2>{{ game.title }}</h2>
-            <p>{{ game.subtitle }}</p>
-
-            <!-- 1. REGLAGES -->
-            <section id="setup-panel">
-                <div class="voice-feedback">{{ game.description }}</div>
-
-                <label class="voice-label" for="topic">Topic</label>
-                <select id="topic" class="voice-select">
-                    {% for t in topics %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
-                </select>
-
-                <label class="voice-label" for="level">Level</label>
-                <select id="level" class="voice-select">
-                    {% for l in levels %}<option value="{{ l }}">{{ l|capitalize }}</option>{% endfor %}
-                </select>
-
-                <label class="voice-label" for="count">Questions</label>
-                <select id="count" class="voice-select">
-                    <option value="3">3</option>
-                    <option value="5" selected>5</option>
-                    <option value="8">8</option>
-                </select>
-
-                <button type="button" id="start-btn" class="kids-btn kids-btn-primary">
-                    Start the quiz
-                </button>
-            </section>
-
-            <!-- 2. QUESTION -->
-            <section id="game-panel" hidden>
-                <p id="progress-text"></p>
-                <div class="quiz-progress"><div id="progress-bar"></div></div>
-
-                <div class="quiz-question" id="question-text"></div>
-
-                <button type="button" id="listen-btn" class="kids-btn kids-btn-yellow">
-                    🔊 Listen again
-                </button>
-
-                <div class="quiz-options" id="options" hidden></div>
-
-                <div id="answer-area">
-                    <button type="button" id="mic-btn" class="voice-button">🎤</button>
-                    <p class="voice-status" id="mic-status">Tap the microphone and speak.</p>
-
-                    <div class="quiz-row">
-                        <input type="text" id="answer-input" maxlength="100" autocomplete="off"
-                               placeholder="Or type your answer">
-                        <button type="button" id="send-btn" class="kids-btn kids-btn-primary">Send</button>
-                    </div>
-                </div>
-
-                <div id="feedback-panel" class="voice-feedback" hidden>
-                    <p id="fb-message"></p>
-                    <p id="fb-detail"></p>
-                    <button type="button" id="next-btn" class="kids-btn kids-btn-primary" hidden>Next</button>
-                </div>
-            </section>
-
-            <!-- 3. RESULTAT -->
-            <section id="result-panel" hidden>
-                <div class="result-stars">⭐ 🌟 ⭐</div>
-                <div class="result-score" id="final-score"></div>
-                <h3 id="final-label"></h3>
-                <div class="quiz-review" id="review"></div>
-                <button type="button" id="again-btn" class="kids-btn kids-btn-primary">Play again</button>
-            </section>
-
-            <p class="voice-status" id="game-status" aria-live="polite"></p>
-            <p class="quiz-badge" id="source-badge"></p>
-        </main>
-
+  <section class="hero">
+    <div>
+      <h1>{{ game.title }}</h1>
+      <p class="mission">
+        {% if game.mode == "listen" %}<span>👂 Listen</span> <span>👆 tap</span> <span>⭐ or say it!</span>
+        {% else %}<span>👂 Listen</span> <span>🎤 answer</span> <span>⭐ win stars!</span>{% endif %}
+      </p>
     </div>
+    <span class="hero-emoji" aria-hidden="true">{{ game.emoji }}</span>
+  </section>
+
+  <!-- 1. REGLAGES -->
+  <section id="setup-panel" class="panel">
+    <div class="row">
+      <select id="topic" class="kids-select" aria-label="Topic">
+        {% for t in topics %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+      </select>
+      <select id="level" class="kids-select" aria-label="Level">
+        {% for l in levels %}<option value="{{ l }}">{{ {'beginner': '🌱', 'elementary': '🌟', 'intermediate': '🚀'}.get(l, '') }} {{ l|capitalize }}</option>{% endfor %}
+      </select>
+      <select id="count" class="kids-select" aria-label="Number of questions">
+        <option value="3">3 ❓</option>
+        <option value="5" selected>5 ❓</option>
+        <option value="8">8 ❓</option>
+      </select>
+    </div>
+    <button type="button" id="start-btn" class="kids-btn kids-btn-primary big">Start ▶</button>
+  </section>
+
+  <!-- 2. QUESTION -->
+  <section id="game-panel" class="panel" hidden>
+    <p id="progress-text" class="muted"></p>
+    <div class="progress"><div id="progress-bar"></div></div>
+
+    <h2 id="question-text"></h2>
+    <button type="button" id="listen-btn" class="icon-btn" aria-label="Listen again">🔊</button>
+
+    <div class="choices" id="options" hidden></div>
+
+    <div id="answer-area">
+      <button type="button" id="mic-btn" class="mic-btn" aria-label="Speak">🎤</button>
+      <p id="mic-status" class="muted">Tap the microphone and speak.</p>
+      <div class="row">
+        <input type="text" id="answer-input" class="kids-input" maxlength="100" autocomplete="off"
+               placeholder="⌨️ Or type here">
+        <button type="button" id="send-btn" class="kids-btn kids-btn-primary">Send</button>
+      </div>
+    </div>
+
+    <div id="feedback-panel" class="feedback" hidden>
+      <p id="fb-message" data-fox></p>
+      <p id="fb-detail"></p>
+      <button type="button" id="next-btn" class="kids-btn kids-btn-primary" hidden>Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- 3. RESULTAT -->
+  <section id="result-panel" class="panel" hidden>
+    <div class="stars-row" id="result-stars" aria-hidden="true"><span>☆</span><span>☆</span><span>☆</span></div>
+    <div class="score-big" id="final-score"></div>
+    <h2 id="final-label" data-fox></h2>
+    <div class="review" id="review"></div>
+    <button type="button" id="again-btn" class="kids-btn kids-btn-primary big">Play again 🔄</button>
+  </section>
+
+  <p class="center muted" id="game-status" data-fox="quiet" aria-live="polite"></p>
+  <p class="center badge-note" id="source-badge"></p>
 </div>
+{% endblock %}
 
+{% block fox_text %}Hi {{ user }}! Choose and press Start!{% endblock %}
+
+{% block scripts %}
 <script src="{{ url_for('static', filename='js/quiz.js') }}" defer></script>
-
-</body>
-</html>
+<script>
+// Allume 1 à 3 étoiles quand le score final s'affiche (mêmes seuils que le serveur).
+new MutationObserver(() => {
+  const score = parseInt(document.getElementById("final-score").textContent, 10) || 0;
+  const n = score >= 90 ? 3 : score >= 70 ? 2 : score >= 40 ? 1 : 0;
+  document.querySelectorAll("#result-stars span").forEach((s, i) => {
+    s.textContent = i < n ? "⭐" : "☆";
+    s.className = i < n ? "on" : "";
+    s.style.animationDelay = (i * 0.25) + "s";
+  });
+}).observe(document.getElementById("final-score"), { childList: true });
+</script>
+{% endblock %}

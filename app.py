@@ -49,6 +49,20 @@ app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 register_quiz_routes(app)
 register_reading_routes(app)
 register_words_routes(app)
+
+
+# Le compteur ⭐ de la barre du haut (base.html) est disponible sur toutes les pages.
+@app.context_processor
+def inject_my_stars():
+    if "user" not in session:
+        return {}
+    try:
+        return {"my_stars": get_stats(session["user"])["stars"]}
+    except Exception:
+        app.logger.exception("Could not read the stars")
+        return {"my_stars": 0}
+
+
 # ==========================================
 # 1. LOGIN AND REGISTRATION
 # ==========================================

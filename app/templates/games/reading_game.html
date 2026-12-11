@@ -1,97 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Reading | EduKids English</title>
-<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
-<style>
- body, button, select { font-family: "Fredoka", sans-serif; }
- [hidden] { display: none !important; }
- .hero { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
-   padding: 32px 40px; border-radius: 34px; background: linear-gradient(115deg, #fff2cc, #e8f6ff 55%, #e9e2ff); }
- .hero h1 { margin: 0 0 8px; font-size: clamp(2.2rem, 6vw, 3.8rem); color: #5c9df5; }
- .hero p { font-size: 1.15rem; color: var(--muted); }
- .hero img { width: min(480px, 100%); }
- .panel { margin-top: 24px; padding: 32px; border-radius: 30px; background: #fff; text-align: center;
-   box-shadow: 0 8px 28px #526b9b14; }
- .kids-btn, select { margin: 6px; padding: 14px 26px; border: 0; border-radius: 18px; font-size: 1.1rem;
-   font-weight: 600; color: var(--ink); background: #eef3ff; cursor: pointer; }
- .kids-btn { box-shadow: 0 5px 0 #cdd9f3; }
- .kids-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #cdd9f3; }
- .kids-btn-primary { color: #fff; background: #699ff0; box-shadow: 0 5px 0 #4b7fcf; }
- #text { font-family: "Andika", sans-serif; font-size: 1.8rem; line-height: 2; max-width: 32em; margin: 18px auto; }
- #text .bad { background: #ffe08a; border-radius: 8px; padding: 0 4px; }
- #options { display: grid; gap: 8px; max-width: 460px; margin: 16px auto; }
- #message, #result, #feedback { font-size: 1.15rem; }
-</style>
-</head>
-<body>
-<div class="dashboard">
-<header class="topbar">
-  <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-icon">🌈</span><span>EduKids<span class="brand-blue">English</span></span></a>
-  <nav class="main-nav">
-    <a class="nav-link" href="{{ url_for('dashboard') }}">Home</a>
-    <a class="nav-link" href="{{ url_for('courses_home') }}">Lessons</a>
-    <a class="nav-link active" href="{{ url_for('games_home') }}">Games</a>
-  </nav>
-  <div class="profile-area"><div class="profile-avatar">👧</div><span>{{ user }}</span>
-    <a class="logout-link" href="{{ url_for('logout') }}">Log out</a></div>
-</header>
-<main>
+{% extends "base.html" %}
+{% set active_page = "games" %}
+{% block title %}AI Reading{% endblock %}
+
+{% block content %}
   <section class="hero">
     <div>
       <h1>Story time!</h1>
       <p class="mission"><span>👂 Listen,</span> <span>📖 read</span> <span>⭐ and answer,</span> <b>{{ user }}!</b></p>
-      <select id="level" aria-label="Level">
+      <select id="level" class="kids-select" aria-label="Level">
         <option value="beginner">🌱 Beginner</option>
         <option value="elementary">🌟 Elementary</option>
         <option value="intermediate">🚀 Intermediate</option>
       </select>
       <button id="start" class="kids-btn kids-btn-primary">Start</button>
     </div>
-    <img src="{{ url_for('static', filename='images/edukids-mascots.png') }}" alt="EduKids animal friends">
+    <img class="hero-img" src="{{ url_for('static', filename='images/edukids-mascots.png') }}" alt="EduKids animal friends">
   </section>
 
   <section id="reading" class="panel" hidden>
     <h2 id="title"></h2>
-    <p id="text"></p>
+    <p id="text" class="reading-text"></p>
     <button id="listen" class="kids-btn">🔊 Listen</button>
     <button id="record" class="kids-btn kids-btn-primary">🎤 Read</button>
-    <div id="feedback"></div>
-    <button id="toQuiz" class="kids-btn" hidden>Questions</button>
+    <div id="feedback" class="feedback" hidden></div>
+    <button id="toQuiz" class="kids-btn kids-btn-yellow" hidden>Questions ➡️</button>
   </section>
 
   <section id="quiz" class="panel" hidden>
     <h2 id="question"></h2>
-    <div id="options"></div>
-    <button id="say" class="kids-btn">🎤 Say the answer</button>
+    <div id="options" class="choices"></div>
+    <button id="say" class="kids-btn kids-btn-pink">🎤 Say the answer</button>
     <p id="result"></p>
-    <button id="next" class="kids-btn kids-btn-primary" hidden>Next</button>
+    <button id="next" class="kids-btn kids-btn-primary" hidden>Next ➡️</button>
   </section>
   <p id="message" class="panel" role="status"></p>
-</main>
-</div>
-<aside id="teacher">
-  <div id="bubble" aria-live="polite">Hi {{ user }}! I am Foxy, your teacher. Press Start!</div>
-  <img id="fox" src="{{ url_for('static', filename='images/teacher-fox.png') }}" alt="Foxy the fox teacher">
-</aside>
-<style>
- #message:empty { display: none; }
- .mission { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.8; }
- .mission span { display: inline-block; padding: 0 14px; border-radius: 18px; background: #fff; color: #3478d6; }
- .mission span:nth-child(2) { color: #7a4fd0; }
- .mission span:nth-child(3) { color: #c25e00; }
- .mission b { color: #d6336c; }
- body { padding-bottom: 190px; }
- #teacher { position: fixed; left: 12px; bottom: 8px; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
- #fox { width: clamp(80px, 12vw, 150px); order: -1; animation: hop 2.5s ease-in-out infinite; }
- #bubble { max-width: 240px; margin-bottom: 70px; padding: 12px 18px; border: 3px solid #ffb347;
-   border-radius: 22px 22px 22px 4px; background: #fff; font-size: 1.1rem; }
- @keyframes hop { 50% { transform: translateY(-10px); } }
- @media (prefers-reduced-motion: reduce) { #fox { animation: none; } }
-</style>
+{% endblock %}
+
+{% block fox_text %}Hi {{ user }}! I am Foxy, your teacher. Press Start!{% endblock %}
+
+{% block scripts %}
 <script>
 const $ = id => document.getElementById(id);
 let data, recorder, number, points, done;
@@ -125,7 +72,7 @@ $("start").onclick = async () => {
   } catch (e) { $("message").textContent = e.message; return; }
   $("title").textContent = data.title;
   showText();
-  $("feedback").replaceChildren(); $("message").textContent = "";
+  $("feedback").replaceChildren(); $("feedback").hidden = true; $("message").textContent = "";
   $("reading").hidden = false; $("quiz").hidden = true; $("toQuiz").hidden = true;
   speak(data.text);
 };
@@ -153,6 +100,7 @@ $("record").onclick = async () => {
       $("feedback").replaceChildren(...[`Score: ${r.score}/100`,
         ...r.mistakes.map(m => `${m.word}: ${m.tip}`)].map(line => {
           const p = document.createElement("p"); p.textContent = line; return p; }));
+      $("feedback").hidden = false;
       $("message").textContent = "";
       $("toQuiz").hidden = false;
     } catch (e) { $("message").textContent = e.message; }
@@ -203,11 +151,12 @@ $("say").onclick = () => {
 $("next").onclick = () => {
   if (++number < data.questions.length) return showQuestion();
   $("quiz").hidden = true;
-  $("message").textContent = `You got ${points}/${data.questions.length}. Press Start for another text.`;
+  const perfect = points === data.questions.length ? "Perfect! 🎉 " : "";
+  $("message").textContent = `${perfect}You got ${points}/${data.questions.length}. Press Start for another text.`;
 };
 
-// Foxy commente chaque étape
-const foxSays = t => $("bubble").textContent = t;
+// Foxy commente chaque étape (et réagit : saut, son, étoile, confettis)
+const foxSays = t => Kids.react(t);
 const watch = (id, make) => new MutationObserver(() => {
   const t = make($(id).textContent); if (t) foxSays(t);
 }).observe($(id), { childList: true });
@@ -224,5 +173,4 @@ $("start").onclick = async () => {
   $("start").disabled = false;
 };
 </script>
-</body>
-</html>
+{% endblock %}

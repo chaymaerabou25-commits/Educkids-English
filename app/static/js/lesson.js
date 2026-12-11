@@ -34,7 +34,7 @@ function displayLesson(lesson) {
 
     lesson.answers.forEach(answer => {
         const button = document.createElement("button");
-        button.className = "answer-btn";
+        button.className = "kids-btn answer-btn";
         button.textContent = answer;
 
         button.onclick = () => checkAnswer(answer, button);
@@ -100,6 +100,8 @@ async function generateSentence() {
         }
 
         const lesson = await response.json();
+        // Le serveur envoie "correct_answer" : on le range dans "correct".
+        lesson.correct = lesson.correct || lesson.correct_answer;
 
         if (
             !lesson.sentence ||

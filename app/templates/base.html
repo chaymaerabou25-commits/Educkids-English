@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+{#
+  Gabarit commun de toutes les pages EduKids.
+  Dans une page :
+    {% extends "base.html" %}
+    {% set active_page = "games" %}          -> "home", "lessons" ou "games" (onglet allumé)
+    {% block title %}...{% endblock %}
+    {% block content %}...{% endblock %}
+    {% block fox_text %}...{% endblock %}    -> première phrase de Foxy
+    {% block scripts %}...{% endblock %}
+#}
+<html lang="{% block lang %}en{% endblock %}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}EduKids English{% endblock %} | EduKids English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌈</text></svg>">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/edukids.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+{% set kid = user or session.get('user', '') %}
+
+{% block nav %}
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') }}">
+    <span class="brand-icon">🌈</span><span>EduKids<span class="brand-blue">English</span></span>
+  </a>
+
+  <nav class="main-nav" aria-label="Menu">
+    <a class="nav-link {{ 'active' if active_page == 'home' }}" href="{{ url_for('dashboard') }}">
+      <span class="ico" aria-hidden="true">🏠</span><span>Home</span></a>
+    <a class="nav-link {{ 'active' if active_page == 'lessons' }}" href="{{ url_for('courses_home') }}">
+      <span class="ico" aria-hidden="true">📚</span><span>Lessons</span></a>
+    <a class="nav-link {{ 'active' if active_page == 'games' }}" href="{{ url_for('games_home') }}">
+      <span class="ico" aria-hidden="true">🎮</span><span>Games</span></a>
+  </nav>
+
+  <div class="hud">
+    <span class="star-pill" title="My stars">⭐ <b id="star-count">{{ my_stars|default(0) }}</b></span>
+    <button id="sound-toggle" class="icon-btn mini" type="button" aria-label="Sound on or off">🔊</button>
+    <span class="profile-avatar" aria-hidden="true">🧒</span>
+    <span class="profile-name">{{ kid }}</span>
+    <a class="icon-btn mini" href="{{ url_for('logout') }}" title="Log out" aria-label="Log out">🚪</a>
+  </div>
+</header>
+{% endblock %}
+
+<main class="page">
+{% block content %}{% endblock %}
+</main>
+
+{% block foxy %}
+<aside id="teacher">
+  <div id="bubble" aria-live="polite">{% block fox_text %}Hi {{ kid }}! I am Foxy, your teacher.{% endblock %}</div>
+  <img id="fox" src="{{ url_for('static', filename='images/teacher-fox.png') }}" alt="Foxy the fox teacher">
+</aside>
+{% endblock %}
+
+<script src="{{ url_for('static', filename='js/edukids.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,79 +1,48 @@
+{% extends "base.html" %}
+{% set active_page = "lessons" %}
+{% block title %}Learn with Foxy{% endblock %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduKids - Learn with Foxy</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
-</head>
-<body>
-
-<div class="lesson-container">
-
-    <header class="topbar">
-        <h2>🦊 EduKids English</h2>
-        <span class="level">⭐ Level 1</span>
-    </header>
-
-    <section class="teacher">
-    <div class="fox" id="teacher-avatar">🦊</div>
-
-    <div class="speech">
-        <h2>Hello, little learner!</h2>
-        <p id="teacher-message">
-            I'm Foxy, your English teacher.
-            Let's learn together!
-        </p>
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Learn with Foxy</h1>
+      <p class="mission"><span>👂 Listen,</span> <span>📖 read</span> <span>⭐ and answer!</span></p>
     </div>
-</section>
-        <section class="avatar-selection">
-    <h3>Choose your learning buddy!</h3>
-
-    <div class="avatar-options">
-        <button class="avatar-btn selected" data-avatar="🤖">🤖</button>
-        <button class="avatar-btn" data-avatar="🦊">🦊</button>
-        <button class="avatar-btn" data-avatar="🐱">🐱</button>
-        <button class="avatar-btn" data-avatar="🦉">🦉</button>
-        <button class="avatar-btn" data-avatar="🐼">🐼</button>
-        <button class="avatar-btn" data-avatar="🦖">🦖</button>
+    <div class="center">
+      <div class="hero-emoji" id="teacher-avatar" aria-hidden="true">🤖</div>
+      <p id="teacher-message" class="muted small">Choose your buddy!</p>
     </div>
-</section>
-        <div class="fox">🦊</div>
-        <div class="speech">
-            <h2>Hello, little learner!</h2>
-            <p>I'm Foxy, your English teacher. Let's learn together!</p>
-        </div>
-    </section>
+  </section>
 
-    <h1 class="lesson-title">Listen, Read & Answer!</h1>
-    <p class="subtitle">Listen carefully, read the sentence and answer.</p>
+  <section class="panel">
+    <div class="row" aria-label="Choose your learning buddy">
+      <button class="icon-btn avatar-btn selected" data-avatar="🤖" aria-label="Robot">🤖</button>
+      <button class="icon-btn avatar-btn" data-avatar="🦊" aria-label="Fox">🦊</button>
+      <button class="icon-btn avatar-btn" data-avatar="🐱" aria-label="Cat">🐱</button>
+      <button class="icon-btn avatar-btn" data-avatar="🦉" aria-label="Owl">🦉</button>
+      <button class="icon-btn avatar-btn" data-avatar="🐼" aria-label="Panda">🐼</button>
+      <button class="icon-btn avatar-btn" data-avatar="🦖" aria-label="Dinosaur">🦖</button>
+    </div>
+  </section>
 
-    <section class="sentence-card">
-        <span class="tag">YOUR NEW SENTENCE</span>
-        <p id="sentence">
-            The little rabbit is eating a big red apple.
-        </p>
+  <section class="panel">
+    <p id="sentence" class="reading-text">The little rabbit is eating a big red apple.</p>
+    <button class="icon-btn" onclick="listenSentence()" aria-label="Listen to Foxy">🔊</button>
+  </section>
 
-        <button class="listen-btn" onclick="listenSentence()">
-            🔊 Listen to Foxy
-        </button>
-    </section>
+  <section class="panel">
+    <h2>🧠 <span id="question">What is the rabbit eating?</span></h2>
+    <div id="answers" class="choices"></div>
+    <p id="feedback" data-fox></p>
+  </section>
 
-    <section class="question-card">
-        <h2>🧠 Let's check your understanding!</h2>
-        <p id="question">What is the rabbit eating?</p>
+  <p class="center">
+    <button class="kids-btn kids-btn-yellow big new-btn" onclick="generateSentence()">✨ Give me a new sentence!</button>
+  </p>
+{% endblock %}
 
-        <div id="answers" class="answers"></div>
-        <p id="feedback"></p>
-    </section>
+{% block fox_text %}Listen, then choose the answer! 🦊{% endblock %}
 
-    <button class="new-btn" onclick="generateSentence()">
-        ✨ Give me a new sentence!
-    </button>
-
-</div>
-
+{% block scripts %}
 <script src="{{ url_for('static', filename='js/lesson.js') }}"></script>
-</body>
-</html>
+{% endblock %}

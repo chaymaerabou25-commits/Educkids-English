@@ -1,159 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduKids English - My Learning World</title>
+{% extends "base.html" %}
+{% set active_page = "home" %}
+{% block title %}My Learning World{% endblock %}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
-          rel="stylesheet">
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Hello, {{ user }}!</h1>
+      <p class="mission"><span>🎮 Play,</span> <span>🎤 speak</span> <span>⭐ and learn!</span></p>
+      <a href="{{ url_for('games_home') }}" class="kids-btn kids-btn-primary big">Let's play ▶</a>
+    </div>
+    <img class="hero-img" src="{{ url_for('static', filename='images/edukids-mascots.png') }}" alt="EduKids animal friends">
+  </section>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/dashboard.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
+  <section class="tiles" aria-label="My progress">
+    <div class="stat"><span class="stat-icon">⭐</span><div><strong>{{ stats.stars }}</strong><span>My stars</span></div></div>
+    <div class="stat"><span class="stat-icon">🔥</span><div><strong>{{ stats.streak }}</strong><span>Days in a row</span></div></div>
+  </section>
 
-<body>
-<div class="dashboard">
+  <h2 class="section-title">What shall we do today?</h2>
+  <section class="tiles">
+    <a class="tile tile--yellow" href="{{ url_for('reading_page') }}">
+      <span class="tile-art">📖</span><b>Story time</b><small>Listen, read, answer</small><span class="tile-go">▶</span>
+    </a>
+    <a class="tile tile--blue" href="{{ url_for('voice_game', game_slug='pronunciation') }}">
+      <span class="tile-art">🎤</span><b>Pronunciation</b><small>Listen and repeat</small><span class="tile-go">▶</span>
+    </a>
+    <a class="tile tile--green" href="{{ url_for('quiz_page_vocabulary_listening') }}">
+      <span class="tile-art">🎧</span><b>Vocabulary</b><small>New words</small><span class="tile-go">▶</span>
+    </a>
+    <a class="tile tile--purple" href="{{ url_for('courses_home') }}">
+      <span class="tile-art">📚</span><b>Lessons</b><small>Step by step</small><span class="tile-go">▶</span>
+    </a>
+  </section>
+{% endblock %}
 
-    <header class="topbar">
-        <a class="brand" href="{{ url_for('dashboard') }}">
-            <span class="brand-icon">🌈</span>
-            <span>EduKids<span class="brand-blue">English</span></span>
-        </a>
-
-        <nav class="main-nav">
-            <a class="nav-link active" href="{{ url_for('dashboard') }}">Home</a>
-            <a class="nav-link" href="{{ url_for('courses_home') }}">Lessons</a>
-            <a class="nav-link" href="{{ url_for('games_home') }}">Games</a>
-        </nav>
-
-        <div class="profile-area">
-            <div class="profile-avatar">👧</div>
-            <span class="profile-name">{{ user }}</span>
-            <a class="logout-link" href="{{ url_for('logout') }}">Log out</a>
-        </div>
-    </header>
-
-    <main class="main-content">
-
-        <section class="welcome-panel">
-            <div class="welcome-copy">
-                <span class="eyebrow">YOUR ENGLISH ADVENTURE STARTS HERE</span>
-                <h1>Hello, <span>{{ user }}</span>!</h1>
-                <p>
-                    Are you ready for a wonderful adventure?
-                    Learn new words, speak English and have fun every day!
-                </p>
-                <a href="{{ url_for('courses_home') }}" class="primary-button">
-                    Let's start learning <span>→</span>
-                </a>
-                <div class="welcome-note">⭐ Every little step makes you stronger!</div>
-            </div>
-
-            <div class="mascot-scene">
-                <div class="scene-cloud cloud-one"></div>
-                <div class="scene-cloud cloud-two"></div>
-                <img
-                    src="{{ url_for('static', filename='images/edukids-mascots.png') }}"
-                    alt="EduKids animal friends: fox, lion, panda and bunny"
-                    class="mascots-image">
-                <div class="mascot-caption">Your new friends are waiting!</div>
-            </div>
-        </section>
-
-        <section class="stats-grid" aria-label="Learning information">
-            <article class="stat-card stars-card">
-                <div class="stat-icon">⭐</div>
-                <div>
-                    <span class="stat-label">MY STARS</span>
-                    <strong>{{ stats.stars }} ⭐</strong>
-                    <small>Complete activities to earn stars</small>
-                </div>
-            </article>
-
-            <article class="stat-card streak-card">
-                <div class="stat-icon">🔥</div>
-                <div>
-                    <span class="stat-label">DAY STREAK</span>
-                    <strong>{{ stats.streak }} day(s) 🔥</strong>
-                    <small>Practice a little every day</small>
-                </div>
-            </article>
-
-            <article class="stat-card level-card">
-                <div class="stat-icon">🏆</div>
-                <div>
-                    <span class="stat-label">MY JOURNEY</span>
-                    <strong>English Explorer</strong>
-                    <small>Your adventure begins here</small>
-                </div>
-            </article>
-        </section>
-
-        <section class="journey-card">
-            <div class="journey-heading">
-                <div>
-                    <span class="eyebrow">KEEP GOING!</span>
-                    <h2>Your learning journey</h2>
-                </div>
-                <span class="journey-badge">🌱 Beginner</span>
-            </div>
-            <div class="progress-track">
-                <div class="progress-fill"></div>
-            </div>
-            <p>Complete your first lesson to begin your progress!</p>
-        </section>
-
-        <section class="activities-section">
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">CHOOSE YOUR ADVENTURE</span>
-                    <h2>What shall we do today?</h2>
-                </div>
-                <span class="sparkle">✦ ✧ ✦</span>
-            </div>
-
-            <div class="activities-grid">
-                <a href="{{ url_for('courses_home') }}"
-                   class="activity-card lessons-card">
-                    <div class="activity-art book-art">
-                        <span class="art-star star-a">✦</span>
-                        <span class="big-art-icon">📚</span>
-                        <span class="art-star star-b">★</span>
-                    </div>
-                    <div class="activity-content">
-                        <span class="activity-tag">LEARN SOMETHING NEW</span>
-                        <h3>English Lessons</h3>
-                        <p>Discover letters, colors, animals and many new words.</p>
-                        <span class="activity-button">Explore lessons <b>→</b></span>
-                    </div>
-                </a>
-
-                <a href="{{ url_for('games_home') }}"
-                   class="activity-card games-card">
-                    <div class="activity-art game-art">
-                        <span class="art-star star-a">✦</span>
-                        <span class="big-art-icon">🎮</span>
-                        <span class="art-star star-b">★</span>
-                    </div>
-                    <div class="activity-content">
-                        <span class="activity-tag">PLAY AND PRACTICE</span>
-                        <h3>AI Learning Games</h3>
-                        <p>Listen, speak and play with your AI English teacher.</p>
-                        <span class="activity-button">Play games <b>→</b></span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="page-footer">
-        Made with <span>♥</span> for young English learners
-    </footer>
-</div>
-</body>
-</html>
+{% block fox_text %}Hi {{ user }}! Pick a game! 🎈{% endblock %}

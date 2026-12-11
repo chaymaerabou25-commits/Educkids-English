@@ -1,0 +1,51 @@
+EDUKIDS ENGLISH - PARTIE 1 : STYLE COMMUN
+==========================================
+
+INSTALLATION (dans le dossier Educkids-English)
+1. Faire une copie de sauvegarde du projet (ou un commit git).
+2. Dézipper style_pack.zip à la racine du projet : les dossiers app/... se fusionnent
+   et les fichiers listés ci-dessous sont remplacés.
+3. python app.py  puis ouvrir http://127.0.0.1:5000
+
+FICHIERS NOUVEAUX
+  app/static/css/edukids.css     le SEUL fichier CSS des pages (couleurs, boutons, Foxy, confettis, téléphone)
+  app/static/js/edukids.js       Foxy qui réagit, petits sons, confettis, étoiles (objet Kids)
+  app/templates/base.html        gabarit commun : barre du haut + Foxy en bas
+
+FICHIERS MODIFIÉS
+  app.py                          + inject_my_stars() : compteur ⭐ en haut de chaque page
+  app/static/js/lesson.js         corrige "correct_answer" (avant : la leçon IA n'était jamais acceptée)
+  app/templates/auth/login.html
+  app/templates/main/index.html
+  app/templates/main/courses.html
+  app/templates/games/index.html
+  app/templates/games/reading_game.html   (page modèle : même script, mêmes identifiants)
+  app/templates/games/quiz_game.html
+  app/templates/games/voice_game.html
+  app/templates/games/words_game.html
+  app/templates/lesson.html
+
+NE PLUS UTILISER (à supprimer après vos tests)
+  app/static/css/dashboard.css, style.css, lesson.css, js/script.js
+  kids.css sert encore à map.html, shop.html, onboarding.html : ces pages n'ont pas de route
+  pour l'instant ; elles seront refaites dans la partie 3 (vocabulaire).
+
+COMMENT FAIRE RÉAGIR FOXY DANS UNE NOUVELLE PAGE
+  {% extends "base.html" %}  puis, au choix :
+  - ajouter data-fox à un élément : quand son texte change, Foxy le dit et réagit ;
+  - ou appeler en JavaScript : Kids.cheer("Great!"), Kids.oops("Try again!"),
+    Kids.confetti(), Kids.say("Hello"), Kids.speak("apple").
+
+COMMENT TESTER (Chrome, ordinateur puis téléphone)
+  1. Connexion (/) : nouveau style, Foxy dit bonjour. Une erreur de mot de passe s'affiche en rouge.
+  2. Accueil (/learn) : étoiles et série de jours, 4 grandes cartes.
+  3. Jeux (/games) : 3 cartes. La carte "AI Oral Quiz" ouvre toujours la lecture.
+  4. Lecture (/games/reading) : Start -> écouter -> lire -> questions.
+     Bonne réponse : Foxy saute, son joyeux, une étoile vole vers ⭐.
+     Mauvaise réponse : Foxy penche la tête. Tout juste à la fin : confettis.
+  5. Quiz (/games/oral-quiz et /games/vocabulary-listening) : à la fin, 1 à 3 étoiles s'allument.
+  6. Prononciation (/games/pronunciation), Mots (/games/words), Leçon (/lesson).
+  7. Bouton 🔊 en haut : coupe/remet les petits sons (mémorisé).
+  8. Téléphone : Chrome > outils développeur (F12) > icône téléphone, largeur 390 px.
+     Le menu n'affiche que les icônes 🏠 📚 🎮, Foxy devient plus petit.
+  9. La console du navigateur (F12) ne doit afficher aucune erreur rouge.

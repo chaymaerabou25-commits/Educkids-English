@@ -1,29 +1,28 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduKids English - Connexion</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body class="login-body">
-    <div class="login-card">
-        <div class="logo-badge">🌟 EduKids English</div>
-        <h1>Bienvenue !</h1>
-        <p>Connecte-toi pour apprendre l'anglais en t'amusant !</p>
+{% extends "base.html" %}
+{% block lang %}fr{% endblock %}
+{% block title %}Connexion{% endblock %}
 
-        {% if error %}
-            <div class="alert-error">{{ error }}</div>
-        {% endif %}
+{# Pas encore connecté : barre simple, sans menu ni étoiles #}
+{% block nav %}
+<header class="topbar topbar-simple">
+  <span class="brand"><span class="brand-icon">🌈</span><span>EduKids<span class="brand-blue">English</span></span></span>
+</header>
+{% endblock %}
 
-        <form method="POST">
-            <input type="text" name="username" placeholder="Ton prénom (ex: sara)" required>
-            <input type="password" name="password" placeholder="Ton mot de passe (ex: 1234)" required>
-            <div class="btn-group">
-                <button type="submit" name="action" value="login" class="btn btn-primary">Se connecter 🚀</button>
-                <button type="submit" name="action" value="register" class="btn btn-secondary">Créer un compte ✨</button>
-            </div>
-        </form>
-    </div>
-</body>
-</html>
+{% block content %}
+<section class="login-card">
+  <img src="{{ url_for('static', filename='images/edukids-mascots.png') }}" alt="Les amis EduKids">
+  <h1>Bienvenue !</h1>
+
+  {% if error %}<p class="alert">{{ error }}</p>{% endif %}
+
+  <form method="POST">
+    <input class="kids-input" type="text" name="username" placeholder="🧒 Ton prénom" autocomplete="username" required>
+    <input class="kids-input" type="password" name="password" placeholder="🔑 Ton mot de passe" autocomplete="current-password" required>
+    <button type="submit" name="action" value="login" class="kids-btn kids-btn-primary big">Se connecter 🚀</button>
+    <button type="submit" name="action" value="register" class="kids-btn kids-btn-yellow">Créer un compte ✨</button>
+  </form>
+</section>
+{% endblock %}
+
+{% block fox_text %}{% if error %}Oups ! Essaie encore 😊{% else %}Coucou ! Je suis Foxy. Écris ton prénom !{% endif %}{% endblock %}
