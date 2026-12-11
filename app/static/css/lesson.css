@@ -164,3 +164,40 @@ button:hover {
         font-size: 29px;
     }
 }
+/* AVATAR SELECTION */
+
+.avatar-selection {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.avatar-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.avatar-btn {
+    width: 75px;
+    height: 75px;
+    padding: 8px;
+    font-size: 38px;
+    background: white;
+    border: 3px solid #e6ddff;
+    border-radius: 20px;
+}
+
+.avatar-btn.selected {
+    border-color: #7148c6;
+    background: #fff0b3;
+    transform: scale(1.1);
+}
+
+#teacher-avatar {
+    transition: transform 0.3s;
+}
+
+#teacher-avatar:hover {
+    transform: scale(1.1);
+}

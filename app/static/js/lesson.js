@@ -135,3 +135,28 @@ async function generateSentence() {
 }
 
 displayLesson(currentLesson);
+// CHILD AVATAR SELECTION
+
+const avatarButtons = document.querySelectorAll(".avatar-btn");
+
+avatarButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        // Remove previous selection
+        avatarButtons.forEach(btn => {
+            btn.classList.remove("selected");
+        });
+
+        // Select new avatar
+        button.classList.add("selected");
+
+        const avatar = button.dataset.avatar;
+
+        document.getElementById("teacher-avatar").textContent = avatar;
+
+        document.getElementById("teacher-message").textContent =
+            "Hello! I'm your learning buddy. Let's learn English together!";
+    });
+
+});

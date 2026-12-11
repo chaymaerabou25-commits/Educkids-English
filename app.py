@@ -13,6 +13,8 @@ from flask import (
     jsonify
 )
 from google import genai
+from app.services.progress import get_stats
+from app.words_routes import register_words_routes
 from dotenv import load_dotenv
 from werkzeug.security import (
     generate_password_hash,
@@ -46,6 +48,7 @@ app.secret_key = "edukids_secret_key_2026"
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 register_quiz_routes(app)
 register_reading_routes(app)
+register_words_routes(app)
 # ==========================================
 # 1. LOGIN AND REGISTRATION
 # ==========================================
@@ -144,9 +147,9 @@ def dashboard():
 
     return render_template(
         "main/index.html",
-        user=session["user"]
+        user=session["user"],
+        stats=get_stats(session["user"])
     )
-
 
 # ==========================================
 # 3. COURSES PAGE
@@ -413,6 +416,20 @@ def generate_lesson():
     except Exception as e:
         app.logger.exception("Lesson generation failed")
         return jsonify({"error": str(e)}), 500
+# ==========================================
+# ENGLISH AI LESSON
+# ==========================================
+
+@app.route("/lesson")
+def english_lesson():
+
+    if "user" not in session:
+        return redirect(url_for("login"))
+
+    return render_template(
+        "lesson.html",
+        user=session["user"]
+    )
 if __name__ == "__main__":
 
     app.run(debug=True)

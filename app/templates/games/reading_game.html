@@ -43,7 +43,7 @@
   <section class="hero">
     <div>
       <h1>Story time!</h1>
-      <p>Listen, read and answer, {{ user }}.</p>
+      <p class="mission"><span>👂 Listen,</span> <span>📖 read</span> <span>⭐ and answer,</span> <b>{{ user }}!</b></p>
       <select id="level" aria-label="Level">
         <option value="beginner">🌱 Beginner</option>
         <option value="elementary">🌟 Elementary</option>
@@ -73,7 +73,25 @@
   <p id="message" class="panel" role="status"></p>
 </main>
 </div>
-<style>#message:empty { display: none; }</style>
+<aside id="teacher">
+  <div id="bubble" aria-live="polite">Hi {{ user }}! I am Foxy, your teacher. Press Start!</div>
+  <img id="fox" src="{{ url_for('static', filename='images/teacher-fox.png') }}" alt="Foxy the fox teacher">
+</aside>
+<style>
+ #message:empty { display: none; }
+ .mission { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.8; }
+ .mission span { display: inline-block; padding: 0 14px; border-radius: 18px; background: #fff; color: #3478d6; }
+ .mission span:nth-child(2) { color: #7a4fd0; }
+ .mission span:nth-child(3) { color: #c25e00; }
+ .mission b { color: #d6336c; }
+ body { padding-bottom: 190px; }
+ #teacher { position: fixed; left: 12px; bottom: 8px; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
+ #fox { width: clamp(80px, 12vw, 150px); order: -1; animation: hop 2.5s ease-in-out infinite; }
+ #bubble { max-width: 240px; margin-bottom: 70px; padding: 12px 18px; border: 3px solid #ffb347;
+   border-radius: 22px 22px 22px 4px; background: #fff; font-size: 1.1rem; }
+ @keyframes hop { 50% { transform: translateY(-10px); } }
+ @media (prefers-reduced-motion: reduce) { #fox { animation: none; } }
+</style>
 <script>
 const $ = id => document.getElementById(id);
 let data, recorder, number, points, done;
@@ -186,6 +204,24 @@ $("next").onclick = () => {
   if (++number < data.questions.length) return showQuestion();
   $("quiz").hidden = true;
   $("message").textContent = `You got ${points}/${data.questions.length}. Press Start for another text.`;
+};
+
+// Foxy commente chaque étape
+const foxSays = t => $("bubble").textContent = t;
+const watch = (id, make) => new MutationObserver(() => {
+  const t = make($(id).textContent); if (t) foxSays(t);
+}).observe($(id), { childList: true });
+watch("title", () => "A new story! Listen to me first.");
+watch("message", t => t);
+watch("result", t => t);
+watch("feedback", t => !t ? "" : t.startsWith("Score: 100") ? "Wow, perfect reading!"
+  : "Good job! Look at the yellow words and try again.");
+const begin = $("start").onclick;
+$("start").onclick = async () => {
+  $("start").disabled = true;
+  foxSays("I am writing a new story for you...");
+  await begin();
+  $("start").disabled = false;
 };
 </script>
 </body>

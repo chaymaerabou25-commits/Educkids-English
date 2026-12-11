@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Words | EduKids English</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<style>
+ body, button { font-family: "Fredoka", sans-serif; }
+ body { padding-bottom: 190px; }
+ [hidden] { display: none !important; }
+ .panel { text-align: center; padding: 30px; border-radius: 34px; background: linear-gradient(115deg, #fff2cc, #e8f6ff 55%, #e9e2ff); }
+ button { border: 0; border-radius: 22px; padding: 14px 28px; margin: 6px; font-size: 1.3rem; font-weight: 600; color: var(--ink); background: #fff; box-shadow: 0 5px 0 #cdd9f3; cursor: pointer; }
+ button.on { background: #ffd45c; }
+ button.ok { background: #a8ecc6; }
+ #picture { font-size: 9rem; line-height: 1.2; }
+ #word { font-size: 3rem; margin: 4px 0 14px; }
+ .cols { display: flex; justify-content: center; gap: 80px; }
+ .cols div { display: grid; gap: 10px; }
+ .cols button { font-size: 3rem; min-width: 110px; }
+ #teacher { position: fixed; left: 12px; bottom: 8px; display: flex; align-items: flex-end; gap: 8px; pointer-events: none; }
+ #teacher img { width: clamp(80px, 12vw, 150px); }
+ #bubble { margin-bottom: 70px; padding: 12px 18px; border: 3px solid #ffb347; border-radius: 22px; background: #fff; font-size: 1.2rem; }
+</style>
+</head>
+<body>
+<div class="dashboard">
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-icon">🌈</span><span>EduKids<span class="brand-blue">English</span></span></a>
+  <a class="nav-link active" href="{{ url_for('games_home') }}">Games</a>
+</header>
+<main class="panel">
+  <button id="tabSay" class="on">🎤 Say</button><button id="tabMatch">🔗 Match</button>
+
+  <section id="sayPart">
+    <div id="picture"></div>
+    <div id="word"></div>
+    <button id="listen" aria-label="Listen">🔊</button>
+    <button id="record" aria-label="Speak">🎤</button>
+    <button id="next" aria-label="Next word">➡️</button>
+  </section>
+
+  <section id="matchPart" hidden>
+    <div class="cols"><div id="sounds"></div><div id="pictures"></div></div>
+    <button id="again" aria-label="New game">🔄</button>
+  </section>
+</main>
+</div>
+<aside id="teacher">
+  <img src="{{ url_for('static', filename='images/teacher-fox.png') }}" alt="Foxy">
+  <div id="bubble" aria-live="polite">Listen and say!</div>
+</aside>
+<script>
+const WORDS = {{ words|tojson }};
+const $ = id => document.getElementById(id);
+const tell = t => $("bubble").textContent = t;
+const shuffle = a => [...a].sort(() => Math.random() - 0.5);
+let i = 0, recorder, chosen;
+
+function speak(text) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.75;
+  speechSynthesis.speak(u);
+}
+function show() {
+  $("word").textContent = WORDS[i][0];
+  $("picture").textContent = WORDS[i][1];
+}
+$("listen").onclick = () => speak(WORDS[i][0]);
+$("next").onclick = () => { i = (i + 1) % WORDS.length; show(); tell("Listen and say!"); speak(WORDS[i][0]); };
+
+$("record").onclick = async () => {
+  if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+  speechSynthesis.cancel();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch { tell("Allow the microphone, please."); return; }
+  const chunks = [], word = WORDS[i][0];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => chunks.push(e.data);
+  recorder.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    $("record").textContent = "🎤";
+    tell("Let me listen...");
+    const form = new FormData();
+    form.append("word", word);
+    form.append("audio", new Blob(chunks, { type: recorder.mimeType }), "word");
+    try {
+      const r = await (await fetch("/api/words/check", { method: "POST", body: form })).json();
+      tell(r.error || (r.correct ? "Great! ⭐" : "Try again!"));
+      if (r.correct === false) speak(word);
+    } catch { tell("Try again!"); }
+  };
+  recorder.start();
+  $("record").textContent = "⏹️";
+  tell("I am listening...");
+};
+
+function button(text, onclick) {
+  const b = document.createElement("button");
+  b.textContent = text; b.onclick = () => onclick(b);
+  return b;
+}
+function newMatch() {
+  const round = shuffle(WORDS).slice(0, 4);
+  let found = 0;
+  chosen = null;
+  $("sounds").replaceChildren(...round.map(([word]) => button("🔊", b => {
+    [...$("sounds").children].forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    chosen = { word, b };
+    speak(word);
+  })));
+  $("pictures").replaceChildren(...shuffle(round).map(([word, face]) => button(face, b => {
+    if (!chosen) return tell("Tap a 🔊 first.");
+    if (chosen.word !== word) return tell("Try again!");
+    [b, chosen.b].forEach(x => { x.disabled = true; x.className = "ok"; x.textContent = face; });
+    chosen = null;
+    tell(++found === 4 ? "You did it! 🎉" : "Yes! ⭐");
+  })));
+}
+function tab(match) {
+  $("sayPart").hidden = match; $("matchPart").hidden = !match;
+  $("tabSay").className = match ? "" : "on"; $("tabMatch").className = match ? "on" : "";
+  tell(match ? "Listen and find the picture!" : "Listen and say!");
+}
+$("tabSay").onclick = () => tab(false);
+$("tabMatch").onclick = () => { newMatch(); tab(true); };
+$("again").onclick = newMatch;
+show();
+</script>
+</body>
+</html>
