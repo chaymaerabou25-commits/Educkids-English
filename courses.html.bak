@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set active_page = "lessons" %}
+{% block title %}English Lessons{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Lessons</h1>
+      <p class="mission"><span>📚 Step</span> <span>by</span> <span>step!</span></p>
+    </div>
+    <span class="hero-emoji" aria-hidden="true">📖</span>
+  </section>
+
+  <section class="tiles">
+    <a class="tile tile--purple" href="{{ url_for('english_lesson') }}">
+      <span class="tile-art">🦊</span><b>Learn with Foxy</b><small>Listen, read and answer</small><span class="tile-go">Start ▶</span>
+    </a>
+    <a class="tile tile--yellow" href="{{ url_for('reading_page') }}">
+      <span class="tile-art">📖</span><b>Story time</b><small>Read a short story</small><span class="tile-go">Start ▶</span>
+    </a>
+  </section>
+{% endblock %}
+
+{% block fox_text %}Let's learn step by step! 📚{% endblock %}

@@ -1,0 +1,22 @@
+#grammar [hidden] { display: none; }
+.stage { animation: arrive .25s ease-out; }
+@keyframes arrive { from { opacity: .45; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .stage { animation: none; } }
+.rule, .task legend, #built { font-size: clamp(1.3rem, 3vw, 1.9rem); }
+.rule strong { padding: 0 .22em; border-radius: .3em; }
+.part-2 { background: #d4eeff; color: #174975; }
+.part-4 { background: #ffe8a9; color: #63400a; }
+.scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 16px; margin-bottom: 18px; }
+.scene-grid figure { margin: 0; padding: 8px; background: #fffaeb; border-radius: 18px; text-align: center; }
+.scene { background: url('../images/grammar-scenes.webp') left center / 300% 100% no-repeat; aspect-ratio: 1; border-radius: 14px; }
+.scene-2 { background-position: center; }
+.scene-3 { background-position: right center; }
+figcaption { font-size: 1.2rem; padding: .6em; }
+.task { border: 0; margin: 0; padding: 0; }
+.task legend { font-weight: bold; margin-bottom: 12px; }
+.option { display: block; padding: .8em; margin: .4em 0; border-radius: 12px; background: #f1f6ff; cursor: pointer; }
+#grammar button { margin: 4px; }
+#grammar button:disabled { opacity: .5; cursor: default; }
+#built { min-height: 2em; padding: .5em; border-bottom: 3px dashed #8ba9c5; }
+#partner { margin: 1em 0; }
+#grammar summary { cursor: pointer; }

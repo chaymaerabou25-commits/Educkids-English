@@ -12,7 +12,8 @@ from flask import (
     session,
     jsonify
 )
-from google import genai
+from app.grammar import grammar, course_cards, generate_examples
+from app.services.ai_service import get_gemini_client
 from app.services.progress import get_stats
 from app.words_routes import register_words_routes
 from dotenv import load_dotenv
@@ -40,9 +41,7 @@ app = Flask(
 )
 load_dotenv()
 
-client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
+app.register_blueprint(grammar)
 
 app.secret_key = "edukids_secret_key_2026"
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
@@ -177,6 +176,7 @@ def courses_home():
 
     return render_template(
         "main/courses.html",
+        grammar_courses=course_cards(),
         user=session["user"]
     )
 
@@ -398,6 +398,9 @@ def logout():
 
 @app.route("/api/generate-lesson", methods=["POST"])
 def generate_lesson():
+    payload = request.get_json(silent=True)
+    if isinstance(payload, dict) and "grammar_course" in payload:
+        return generate_examples(payload["grammar_course"])
     try:
         data = request.get_json() or {}
 
@@ -417,7 +420,7 @@ def generate_lesson():
         correct_answer: the correct answer
         """
 
-        response = client.models.generate_content(
+        response = get_gemini_client().models.generate_content(
             model="gemini-2.5-flash",
             contents=prompt,
             config={"response_mime_type": "application/json"}
