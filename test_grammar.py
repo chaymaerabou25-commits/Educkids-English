@@ -122,3 +122,7 @@ class GrammarTests(unittest.TestCase):
                 "app.grammar.urlopen", return_value=io.BytesIO(json.dumps(mock_audio).encode())):
             self.assertEqual(self.client.post(self.first + "/voice", data={"text":text}).data, b"RIFF")
         self.assertEqual(self.client.post(self.first + "/voice", data={"text":"unknown"}).status_code, 400)
+        with patch.dict("os.environ", {"GEMINI_API_KEY": "test"}), patch(
+                "app.grammar.urlopen", side_effect=lambda *a, **k: io.BytesIO(json.dumps(mock_audio).encode())):
+            for praise in ("Great job!", "Nice try! Listen and say it again."):
+                self.assertEqual(self.client.post(self.first + "/voice", data={"text": praise}).data, b"RIFF")

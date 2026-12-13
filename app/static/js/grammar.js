@@ -34,10 +34,12 @@
             if (request.signal.aborted) return;
             clipUrl = URL.createObjectURL(clip);
             audio = new Audio(clipUrl);
+            const finished = new Promise(done => { audio.onended = audio.onerror = done; });
             await audio.play();
+            return finished;
         } catch {
             if (!request.signal.aborted) {
-                if ("speechSynthesis" in window) Kids.speak(text);
+                if ("speechSynthesis" in window) return new Promise(done => Kids.speak(text, done));
                 else $("notice").textContent = "Audio is unavailable. Read with Foxy.";
             }
         }
@@ -149,11 +151,12 @@
                 if (result.correct) {
                     voiceOk = true;
                     $("heard").textContent = "Foxy heard: " + heard;
-                    Kids.cheer?.("Great speaking!");
+                    Kids.praise(1, 1, {speaker: speak});
                 } else {
                     $("heard").textContent = heard ? "Foxy heard: " + heard + ". Listen and try again!"
                                                    : "Foxy could not hear you. Try again!";
-                    speak($("target").textContent);
+                    Kids.oops("Nice try! Listen and say it again.");
+                    speak("Nice try! Listen and say it again.").then(() => speak($("target").textContent));
                 }
             } catch {
                 needsHelp("Foxy is busy. Try again, or read to a grown-up.");
@@ -191,6 +194,7 @@
             $("next-course").textContent = result.best < 2 ? "Earn two stars to pass this course."
                 : root.dataset.slug === "past-continuous" ? "You finished all three courses!" : "Your next course is open!";
             show(3);
+            Kids.praise(result.stars, 3, {speaker: speak});
         } catch {
             $("notice").textContent = "Foxy could not save your stars. Please try again.";
         } finally {

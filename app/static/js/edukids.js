@@ -123,6 +123,30 @@
         else say(text, mood);
     }
 
+    // ---------- Félicitations à voix haute (fin de partie) ----------
+    const PRAISE = {
+        top: ["Amazing!", "Great job!", "Well done!", "Super!"],
+        good: ["Good job!", "Nice work!"],
+        low: ["Keep trying!", "Nice try! Let us play again."]
+    };
+    let lastPraise = "";
+    try { lastPraise = sessionStorage.getItem("ek-praise") || ""; } catch (e) { /* rien */ }
+
+    // praise(score, total, {speaker}) : son + confettis + Foxy félicite à voix haute.
+    // Renvoie une promesse qui se termine quand Foxy a fini de parler.
+    function praise(score, total, options) {
+        const ratio = total ? score / total : 0;
+        const list = ratio >= 0.99 ? PRAISE.top : ratio >= 0.6 ? PRAISE.good : PRAISE.low;
+        const fresh = list.filter(t => t !== lastPraise);  // jamais deux fois la même de suite
+        const text = (fresh.length ? fresh : list)[Math.floor(Math.random() * (fresh.length || list.length))];
+        lastPraise = text;
+        try { sessionStorage.setItem("ek-praise", text); } catch (e) { /* rien */ }
+        if (ratio >= 0.6) cheer(text, ratio >= 0.99); else oops(text);
+        if (muted) return Promise.resolve(text);
+        const speaker = options && options.speaker;
+        return speaker ? Promise.resolve(speaker(text)) : new Promise(done => speak(text, done));
+    }
+
     // ---------- Confettis ----------
     const COLORS = ["#5c9df5", "#ffd45c", "#70d5a0", "#ff9db8", "#9871e8", "#ffb347"];
 
@@ -222,5 +246,5 @@
         });
     });
 
-    window.Kids = { say, react, cheer, oops, confetti, addStar, speak, sound, mood: setMood };
+    window.Kids = { say, react, cheer, oops, confetti, addStar, speak, sound, praise, mood: setMood };
 })();

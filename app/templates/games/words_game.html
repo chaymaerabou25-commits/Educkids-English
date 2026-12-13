@@ -94,7 +94,7 @@ function newMatch() {
     if (chosen.word !== word) { b.classList.remove("is-wrong"); void b.offsetWidth; b.classList.add("is-wrong"); return tell("Try again!"); }
     [b, chosen.b].forEach(x => { x.disabled = true; x.className = "kids-btn is-ok"; x.textContent = face; });
     chosen = null;
-    tell(++found === 4 ? "You did it! 🎉" : "Yes! ⭐");
+    if (++found === 4) { tell("You did it! 🎉"); Kids.praise(1, 1); } else tell("Yes! ⭐");
   })));
 }
 function tab(match) {

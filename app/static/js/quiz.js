@@ -146,7 +146,7 @@
             p.textContent = (ok ? "✅ " : "❌ ") + (i + 1) + ". " + r.question + " → " + r.expected;
             review.appendChild(p);
         });
-        speak(summary.label);
+        Kids.praise(summary.score, 100);
     }
 
     // ---------- micro ----------

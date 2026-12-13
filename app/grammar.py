@@ -148,11 +148,15 @@ def voice_clip(text):
     raise ValueError("Empty audio")
 
 
+SAYINGS = {"Amazing!", "Great job!", "Well done!", "Super!", "Good job!", "Nice work!", "Keep trying!",
+           "Nice try! Let us play again.", "Nice try! Listen and say it again."}
+
+
 @grammar.post("/<slug>/voice")
 def voice(slug):
     course = allowed(slug)
     text = request.form.get("text", "")
-    if text not in ["".join(course["rule"]), course["spoken"]] and not any(
+    if text not in SAYINGS and text not in ["".join(course["rule"]), course["spoken"]] and not any(
             text in row for row in variants(course)):
         abort(400)
     try:

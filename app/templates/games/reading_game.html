@@ -153,6 +153,7 @@ $("next").onclick = () => {
   $("quiz").hidden = true;
   const perfect = points === data.questions.length ? "Perfect! 🎉 " : "";
   $("message").textContent = `${perfect}You got ${points}/${data.questions.length}. Press Start for another text.`;
+  Kids.praise(points, data.questions.length);
 };
 
 // Foxy commente chaque étape (et réagit : saut, son, étoile, confettis)
