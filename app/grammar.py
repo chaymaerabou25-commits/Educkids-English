@@ -8,6 +8,7 @@ import re
 from urllib.request import Request, urlopen
 from functools import lru_cache
 
+from google.genai import types
 from flask import Blueprint, abort, jsonify, redirect, render_template, request, session, url_for
 
 from app.services.ai_service import MODEL_NAME, get_gemini_client
@@ -160,6 +161,44 @@ def voice(slug):
         return jsonify(error="Voice unavailable"), 503
 
 
+def words_of(text):
+    return re.findall(r"[a-z']+", str(text).lower())
+
+
+def judge_voice(audio, mime, sentence):
+    """Demande à Gemini si l'enfant a dit la phrase. Renvoie (ce qui a été entendu, juste ou non)."""
+    prompt = (f'A child learning English tries to say: "{sentence}". Listen to the audio. '
+              'Return only JSON: {"heard": "exactly what you heard, empty if silent", "correct": true or false}. '
+              "Accept a small accent. Never invent speech.")
+    result = get_gemini_client().models.generate_content(
+        model=MODEL_NAME,
+        contents=[prompt, types.Part.from_bytes(data=audio, mime_type=mime)],
+        config=types.GenerateContentConfig(response_mime_type="application/json"))
+    data = json.loads(result.text)
+    heard = str(data.get("heard", "")).strip()
+    # Gemini doit dire "juste" ET tous les mots de la phrase doivent avoir été entendus.
+    ok = data.get("correct") is True and set(words_of(sentence)) <= set(words_of(heard))
+    return heard, ok
+
+
+@grammar.post("/<slug>/check-voice")
+def check_voice(slug):
+    course = allowed(slug)
+    audio = request.files.get("audio")
+    data = audio.read() if audio else b""
+    if not data:
+        abort(400)
+    mime = audio.mimetype if audio.mimetype.startswith(("audio/", "video/")) else "audio/webm"
+    try:
+        heard, ok = judge_voice(data, mime, course["spoken"])
+    except Exception:
+        logging.getLogger(__name__).exception("Voice check failed")
+        return jsonify(error="Voice check unavailable"), 503
+    if ok:  # la bonne réponse est gardée côté serveur, pas envoyée par le navigateur
+        session["grammar_voice"] = sorted({*session.get("grammar_voice", []), slug})
+    return jsonify(heard=heard, correct=ok)
+
+
 @grammar.post("/<slug>/finish")
 def finish(slug):
     course = allowed(slug)
@@ -168,11 +207,11 @@ def finish(slug):
     words = form.getlist("word")
     if choice not in course["choice"] or sorted(words) != sorted(course["order"].split()):
         abort(400)
-    transcript = re.findall(r"[a-z]+", form.get("heard", "").lower())
-    if not transcript and form.get("adult") != "yes":
-        abort(400)
-    results = [choice == course["choice"][0], " ".join(words) == course["order"],
-               transcript == re.findall(r"[a-z]+", course["spoken"].lower()) or form.get("adult") == "yes"]
+    adult = form.get("adult") == "yes"
+    voiced = slug in session.get("grammar_voice", [])
+    results = [choice == course["choice"][0], " ".join(words) == course["order"], voiced or adult]
+    if voiced:  # la validation vocale sert une seule fois
+        session["grammar_voice"] = [x for x in session["grammar_voice"] if x != slug]
     stars = sum(results)
     best = save_grammar_score(session["user"], slug, stars)
     return jsonify(results=results, stars=stars, best=best)

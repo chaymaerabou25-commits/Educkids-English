@@ -102,42 +102,71 @@
     };
     $("undo").onclick = () => { selection.pop().disabled = false; paintOrder(); };
 
-    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let heard = "";
+    let voiceOk = false;
     let listening = false;
     let saving = false;
+    let recorder;
     function updateFinish() {
-        $("finish").disabled = saving || listening || !(heard || form.elements.adult.checked);
+        $("finish").disabled = saving || listening || !(heard || voiceOk || form.elements.adult.checked);
     }
-    if (!Recognition) {
+    form.elements.adult.onchange = updateFinish;
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
         $("record").disabled = true;
         $("heard").textContent = "Read to a grown-up on this browser.";
         $("partner").open = true;
     }
-    $("record").onclick = () => {
+    function needsHelp(text) {
+        $("heard").textContent = text;
+        $("partner").open = true;
+    }
+    $("record").onclick = async () => {
+        if (recorder?.state === "recording") { recorder.stop(); return; }
         stopAudio();
-        const recognition = new Recognition();
-        recognition.lang = "en-US";
-        heard = "";
-        listening = true;
-        $("record").disabled = true;
-        $("heard").textContent = "Listening…";
-        updateFinish();
-        recognition.onresult = event => {
-            heard = event.results[0][0].transcript;
-            $("heard").textContent = "Foxy heard: " + heard;
-        };
-        recognition.onerror = () => {
-            $("heard").textContent = "Try again, or read to a grown-up.";
-            $("partner").open = true;
-        };
-        recognition.onend = () => {
+        let stream;
+        try {
+            stream = await navigator.mediaDevices.getUserMedia({audio: true});
+        } catch {
+            needsHelp("Foxy needs the microphone. Ask a grown-up to help.");
+            return;
+        }
+        const chunks = [];
+        recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = e => chunks.push(e.data);
+        recorder.onstop = async () => {
+            clearTimeout(limit);
+            stream.getTracks().forEach(t => t.stop());
+            $("record").textContent = "🎙 Speak";
+            $("heard").textContent = "Foxy is checking…";
+            const body = new FormData();
+            body.append("audio", new Blob(chunks, {type: recorder.mimeType}), "voice");
+            try {
+                const response = await fetch(root.dataset.finish.replace(/finish$/, "check-voice"),
+                                             {method: "POST", body});
+                if (!response.ok) throw Error();
+                const result = await response.json();
+                heard = result.heard || "";
+                if (result.correct) {
+                    voiceOk = true;
+                    $("heard").textContent = "Foxy heard: " + heard;
+                    Kids.cheer?.("Great speaking!");
+                } else {
+                    $("heard").textContent = heard ? "Foxy heard: " + heard + ". Listen and try again!"
+                                                   : "Foxy could not hear you. Try again!";
+                    speak($("target").textContent);
+                }
+            } catch {
+                needsHelp("Foxy is busy. Try again, or read to a grown-up.");
+            }
             listening = false;
-            $("record").disabled = false;
-            if (!heard) recognition.onerror();
             updateFinish();
         };
-        try { recognition.start(); } catch { recognition.onend(); }
+        const limit = setTimeout(() => recorder.state === "recording" && recorder.stop(), 8000);
+        recorder.start();
+        listening = true;
+        $("record").textContent = "⏹ Stop";
+        $("heard").textContent = "Foxy is listening…";
+        updateFinish();
     };
 
     form.onsubmit = async event => {
@@ -148,7 +177,6 @@
         $("notice").textContent = "";
         const body = new FormData(form);
         selection.forEach(b => body.append("word", b.textContent));
-        body.set("heard", heard);
         try {
             const response = await fetch(root.dataset.finish, {method: "POST", body});
             if (!response.ok) throw Error();

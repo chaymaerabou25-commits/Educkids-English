@@ -31,10 +31,12 @@ class GrammarTests(unittest.TestCase):
     def submit(self, slug, score):
         c = COURSES[slug]
         words = c["order"].split()
+        with self.client.session_transaction() as sess:
+            sess["grammar_voice"] = [slug] if score == 3 else []
         return self.client.post(f"/courses/grammar/{slug}/finish", data={
             "choice": c["choice"][0 if score >= 1 else 1],
             "word": words if score >= 2 else words[::-1],
-            "heard": c["spoken"] if score == 3 else "try again",
+            "adult": "no",
         })
 
     def test_pages_and_locks(self):
@@ -62,6 +64,36 @@ class GrammarTests(unittest.TestCase):
             sess["user"] = "Tom"
         self.assertEqual(self.client.get(self.second).status_code, 403)
         self.assertEqual(get_stats("Tom")["stars"], 0)
+
+    def check(self, answer, audio=b"sound"):
+        with patch("app.grammar.get_gemini_client") as client:
+            client.return_value.models.generate_content.return_value.text = json.dumps(answer)
+            return self.client.post(self.first + "/check-voice", data={"audio": (io.BytesIO(audio), "v.webm", "audio/webm")})
+
+    def test_voice_check(self):
+        spoken = COURSES["present-simple"]["spoken"]
+        wrong = self.check({"heard": "she plays", "correct": True}).get_json()
+        self.assertFalse(wrong["correct"])  # mots manquants : refusé même si Gemini dit juste
+        self.assertFalse(self.check({"heard": spoken, "correct": False}).get_json()["correct"])
+        self.assertEqual(self.submit("present-simple", 2).get_json()["stars"], 2)
+        self.assertTrue(self.check({"heard": spoken, "correct": True}).get_json()["correct"])
+        with self.client.session_transaction() as sess:
+            sess["grammar_voice"] = ["present-simple"]
+        c = COURSES["present-simple"]
+        result = self.client.post(self.first + "/finish", data={
+            "choice": c["choice"][0], "word": c["order"].split()}).get_json()
+        self.assertEqual(result["stars"], 3)
+        again = self.client.post(self.first + "/finish", data={
+            "choice": c["choice"][0], "word": c["order"].split()}).get_json()
+        self.assertEqual(again["stars"], 2)  # la validation vocale ne sert qu'une fois
+
+    def test_voice_check_errors(self):
+        self.assertEqual(self.client.post(self.first + "/check-voice").status_code, 400)
+        self.assertEqual(self.check({}, audio=b"").status_code, 400)
+        with patch("app.grammar.get_gemini_client", side_effect=RuntimeError):
+            reply = self.client.post(self.first + "/check-voice", data={"audio": (io.BytesIO(b"x"), "v.webm")})
+        self.assertEqual(reply.status_code, 503)
+        self.assertEqual(self.client.post(self.second + "/check-voice", data={"audio": (io.BytesIO(b"x"), "v.webm")}).status_code, 403)
 
     def test_incomplete_submission(self):
         self.assertEqual(self.client.post(self.first + "/finish", data={"stars": 3}).status_code, 400)
