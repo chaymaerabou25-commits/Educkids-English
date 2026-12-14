@@ -1,48 +1,56 @@
 {% extends "base.html" %}
 {% set active_page = "lessons" %}
 {% block title %}Learn with Foxy{% endblock %}
-
 {% block content %}
-  <section class="hero">
-    <div>
-      <h1>Learn with Foxy</h1>
-      <p class="mission"><span>👂 Listen,</span> <span>📖 read</span> <span>⭐ and answer!</span></p>
-    </div>
-    <div class="center">
-      <div class="hero-emoji" id="teacher-avatar" aria-hidden="true">🤖</div>
-      <p id="teacher-message" class="muted small">Choose your buddy!</p>
-    </div>
-  </section>
+<section class="hero learning-hero">
+  <div>
+    <h1 id="lesson-title">Learn with Foxy</h1>
+    <p class="mission"><span>👂 Listen,</span> <span>📖 learn</span> <span>⭐ and play!</span></p>
+    <p id="lesson-description">A little English every day!</p>
+  </div>
+  <div class="lesson-hero-fox"><img src="{{ url_for('static', filename='images/teacher-fox.png') }}" alt="Foxy, your English teacher"></div>
+</section>
 
-  <section class="panel">
-    <div class="row" aria-label="Choose your learning buddy">
-      <button class="icon-btn avatar-btn selected" data-avatar="🤖" aria-label="Robot">🤖</button>
-      <button class="icon-btn avatar-btn" data-avatar="🦊" aria-label="Fox">🦊</button>
-      <button class="icon-btn avatar-btn" data-avatar="🐱" aria-label="Cat">🐱</button>
-      <button class="icon-btn avatar-btn" data-avatar="🦉" aria-label="Owl">🦉</button>
-      <button class="icon-btn avatar-btn" data-avatar="🐼" aria-label="Panda">🐼</button>
-      <button class="icon-btn avatar-btn" data-avatar="🦖" aria-label="Dinosaur">🦖</button>
-    </div>
-  </section>
+<section class="lesson-toolbar">
+  <label for="lesson-category">Choose a topic</label>
+  <select id="lesson-category" class="kids-select">
+    {% for c in lesson_categories %}
+    <option value="{{ c.slug }}" {{ 'selected' if c.slug == selected_category else '' }}>{{ c.emoji }} {{ c.title }}</option>
+    {% endfor %}
+  </select>
+  <label for="lesson-level">Level</label>
+  <select id="lesson-level" class="kids-select">
+    <option value="beginner">Beginner</option><option value="elementary">Elementary</option>
+  </select>
+  <button id="create-ai-lesson" class="kids-btn kids-btn-yellow" type="button">✨ Create a lesson with AI</button>
+</section>
 
-  <section class="panel">
-    <p id="sentence" class="reading-text">The little rabbit is eating a big red apple.</p>
-    <button class="icon-btn" onclick="listenSentence()" aria-label="Listen to Foxy">🔊</button>
-  </section>
+<section class="lesson-panel" aria-labelledby="mini-title">
+  <div class="lesson-panel-heading"><span class="lesson-step">1</span><div><h2 id="mini-title">Mini lesson</h2><p>Listen and repeat the words with Foxy.</p></div></div>
+  <div id="vocabulary-list" class="vocabulary-grid"></div>
+</section>
 
-  <section class="panel">
-    <h2>🧠 <span id="question">What is the rabbit eating?</span></h2>
-    <div id="answers" class="choices"></div>
-    <p id="feedback" data-fox></p>
-  </section>
+<section class="lesson-panel">
+  <div class="lesson-panel-heading"><span class="lesson-step">2</span><div><h2>Listen and practise</h2><p id="practice-instruction">Listen to the sentence, then choose the answer.</p></div></div>
+  <div class="sentence-card">
+    <p id="sentence" class="reading-text"></p>
+    <button id="listen-sentence" class="listen-button" type="button" aria-label="Listen to the sentence">🔊 Listen</button>
+  </div>
+  <h2 id="question" class="lesson-question"></h2>
+  <div id="answers" class="lesson-answers"></div>
+  <p id="feedback" class="lesson-feedback" aria-live="polite"></p>
+  <p id="hint" class="lesson-hint" hidden></p>
+  <div class="lesson-actions"><button id="next-exercise" class="kids-btn kids-btn-primary" type="button" hidden>Next activity →</button></div>
+</section>
 
-  <p class="center">
-    <button class="kids-btn kids-btn-yellow big new-btn" onclick="generateSentence()">✨ Give me a new sentence!</button>
-  </p>
+<section class="lesson-panel quiz-panel">
+  <div class="lesson-panel-heading"><span class="lesson-step">3</span><div><h2>Final quiz</h2><p>Show Foxy what you have learned!</p></div></div>
+  <div id="quiz-area"><button id="start-quiz" class="kids-btn kids-btn-green" type="button">Start final quiz ⭐</button></div>
+  <p id="quiz-feedback" aria-live="polite"></p>
+</section>
+<p class="center"><a class="kids-btn" href="{{ url_for('courses_home') }}">← All lessons</a></p>
 {% endblock %}
-
-{% block fox_text %}Listen, then choose the answer! 🦊{% endblock %}
-
+{% block fox_text %}Hello! I'm Foxy. Let's learn together! 🦊{% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/lesson.js') }}"></script>
 {% endblock %}

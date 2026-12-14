@@ -1,0 +1,686 @@
+{
+  "alphabet": {
+    "slug": "alphabet",
+    "title": "Alphabet",
+    "emoji": "🔤",
+    "description": "Learn the letters A to Z.",
+    "vocabulary": [
+      {
+        "word": "A",
+        "sentence": "A is for apple.",
+        "image": "🍎"
+      },
+      {
+        "word": "B",
+        "sentence": "B is for ball.",
+        "image": "⚽"
+      },
+      {
+        "word": "C",
+        "sentence": "C is for cat.",
+        "image": "🐱"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "A is for apple.",
+        "question": "Which letter starts the word apple?",
+        "answers": [
+          "A",
+          "B",
+          "C"
+        ],
+        "correct": "A",
+        "hint": "Apple starts with A."
+      },
+      {
+        "sentence": "B is for ball.",
+        "question": "Which letter starts the word apple?",
+        "answers": [
+          "A",
+          "B",
+          "C"
+        ],
+        "correct": "A",
+        "hint": "Apple starts with A."
+      }
+    ],
+    "quiz": {
+      "question": "Which letter starts the word apple?",
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "correct": "A",
+      "hint": "Apple starts with A."
+    }
+  },
+  "numbers": {
+    "slug": "numbers",
+    "title": "Numbers",
+    "emoji": "🔢",
+    "description": "Count from 1 to 10.",
+    "vocabulary": [
+      {
+        "word": "One",
+        "sentence": "I have one kite.",
+        "image": "🪁"
+      },
+      {
+        "word": "Two",
+        "sentence": "I see two birds.",
+        "image": "🐦"
+      },
+      {
+        "word": "Three",
+        "sentence": "Three red balls.",
+        "image": "🔴"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "I have one kite.",
+        "question": "How many fingers are on one hand?",
+        "answers": [
+          "Five",
+          "Two",
+          "Ten"
+        ],
+        "correct": "Five",
+        "hint": "One hand has five fingers."
+      },
+      {
+        "sentence": "I see two birds.",
+        "question": "How many fingers are on one hand?",
+        "answers": [
+          "Five",
+          "Two",
+          "Ten"
+        ],
+        "correct": "Five",
+        "hint": "One hand has five fingers."
+      }
+    ],
+    "quiz": {
+      "question": "How many fingers are on one hand?",
+      "answers": [
+        "Five",
+        "Two",
+        "Ten"
+      ],
+      "correct": "Five",
+      "hint": "One hand has five fingers."
+    }
+  },
+  "colors": {
+    "slug": "colors",
+    "title": "Colors",
+    "emoji": "🎨",
+    "description": "Discover colors around you.",
+    "vocabulary": [
+      {
+        "word": "Red",
+        "sentence": "The apple is red.",
+        "image": "🍎"
+      },
+      {
+        "word": "Blue",
+        "sentence": "The sky is blue.",
+        "image": "🩵"
+      },
+      {
+        "word": "Yellow",
+        "sentence": "The sun is yellow.",
+        "image": "☀️"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "The apple is red.",
+        "question": "What color is a banana?",
+        "answers": [
+          "Purple",
+          "Yellow",
+          "Blue"
+        ],
+        "correct": "Yellow",
+        "hint": "A ripe banana is yellow."
+      },
+      {
+        "sentence": "The sky is blue.",
+        "question": "What color is a banana?",
+        "answers": [
+          "Purple",
+          "Yellow",
+          "Blue"
+        ],
+        "correct": "Yellow",
+        "hint": "A ripe banana is yellow."
+      }
+    ],
+    "quiz": {
+      "question": "What color is a banana?",
+      "answers": [
+        "Purple",
+        "Yellow",
+        "Blue"
+      ],
+      "correct": "Yellow",
+      "hint": "A ripe banana is yellow."
+    }
+  },
+  "animals": {
+    "slug": "animals",
+    "title": "Animals",
+    "emoji": "🦁",
+    "description": "Meet friendly animals.",
+    "vocabulary": [
+      {
+        "word": "Cat",
+        "sentence": "The cat says meow.",
+        "image": "🐱"
+      },
+      {
+        "word": "Dog",
+        "sentence": "The dog can run.",
+        "image": "🐶"
+      },
+      {
+        "word": "Bird",
+        "sentence": "The bird can fly.",
+        "image": "🐦"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "The cat says meow.",
+        "question": "Which animal says meow?",
+        "answers": [
+          "Dog",
+          "Cat",
+          "Cow"
+        ],
+        "correct": "Cat",
+        "hint": "A cat says meow."
+      },
+      {
+        "sentence": "The dog can run.",
+        "question": "Which animal says meow?",
+        "answers": [
+          "Dog",
+          "Cat",
+          "Cow"
+        ],
+        "correct": "Cat",
+        "hint": "A cat says meow."
+      }
+    ],
+    "quiz": {
+      "question": "Which animal says meow?",
+      "answers": [
+        "Dog",
+        "Cat",
+        "Cow"
+      ],
+      "correct": "Cat",
+      "hint": "A cat says meow."
+    }
+  },
+  "family": {
+    "slug": "family",
+    "title": "Family",
+    "emoji": "👨‍👩‍👧",
+    "description": "Talk about your family.",
+    "vocabulary": [
+      {
+        "word": "Mother",
+        "sentence": "This is my mother.",
+        "image": "👩"
+      },
+      {
+        "word": "Father",
+        "sentence": "This is my father.",
+        "image": "👨"
+      },
+      {
+        "word": "Sister",
+        "sentence": "My sister is kind.",
+        "image": "👧"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "This is my mother.",
+        "question": "Who is your mother's son?",
+        "answers": [
+          "Brother",
+          "Father",
+          "Grandmother"
+        ],
+        "correct": "Brother",
+        "hint": "A mother's son is her son or your brother."
+      },
+      {
+        "sentence": "This is my father.",
+        "question": "Who is your mother's son?",
+        "answers": [
+          "Brother",
+          "Father",
+          "Grandmother"
+        ],
+        "correct": "Brother",
+        "hint": "A mother's son is her son or your brother."
+      }
+    ],
+    "quiz": {
+      "question": "Who is your mother's son?",
+      "answers": [
+        "Brother",
+        "Father",
+        "Grandmother"
+      ],
+      "correct": "Brother",
+      "hint": "A mother's son is her son or your brother."
+    }
+  },
+  "food": {
+    "slug": "food",
+    "title": "Fruits & Food",
+    "emoji": "🍎",
+    "description": "Name food and fruit.",
+    "vocabulary": [
+      {
+        "word": "Apple",
+        "sentence": "I eat an apple.",
+        "image": "🍎"
+      },
+      {
+        "word": "Bread",
+        "sentence": "I like bread.",
+        "image": "🍞"
+      },
+      {
+        "word": "Milk",
+        "sentence": "I drink milk.",
+        "image": "🥛"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "I eat an apple.",
+        "question": "What do you drink?",
+        "answers": [
+          "Milk",
+          "Bread",
+          "Apple"
+        ],
+        "correct": "Milk",
+        "hint": "We drink milk."
+      },
+      {
+        "sentence": "I like bread.",
+        "question": "What do you drink?",
+        "answers": [
+          "Milk",
+          "Bread",
+          "Apple"
+        ],
+        "correct": "Milk",
+        "hint": "We drink milk."
+      }
+    ],
+    "quiz": {
+      "question": "What do you drink?",
+      "answers": [
+        "Milk",
+        "Bread",
+        "Apple"
+      ],
+      "correct": "Milk",
+      "hint": "We drink milk."
+    }
+  },
+  "body": {
+    "slug": "body",
+    "title": "Body",
+    "emoji": "🧍",
+    "description": "Learn parts of the body.",
+    "vocabulary": [
+      {
+        "word": "Eyes",
+        "sentence": "I see with my eyes.",
+        "image": "👀"
+      },
+      {
+        "word": "Hands",
+        "sentence": "I clap my hands.",
+        "image": "👏"
+      },
+      {
+        "word": "Feet",
+        "sentence": "I walk with my feet.",
+        "image": "🦶"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "I see with my eyes.",
+        "question": "What do you use to see?",
+        "answers": [
+          "Ears",
+          "Eyes",
+          "Feet"
+        ],
+        "correct": "Eyes",
+        "hint": "We see with our eyes."
+      },
+      {
+        "sentence": "I clap my hands.",
+        "question": "What do you use to see?",
+        "answers": [
+          "Ears",
+          "Eyes",
+          "Feet"
+        ],
+        "correct": "Eyes",
+        "hint": "We see with our eyes."
+      }
+    ],
+    "quiz": {
+      "question": "What do you use to see?",
+      "answers": [
+        "Ears",
+        "Eyes",
+        "Feet"
+      ],
+      "correct": "Eyes",
+      "hint": "We see with our eyes."
+    }
+  },
+  "routine": {
+    "slug": "routine",
+    "title": "Daily Routine",
+    "emoji": "⏰",
+    "description": "Talk about your daily routine.",
+    "vocabulary": [
+      {
+        "word": "Wake up",
+        "sentence": "I wake up in the morning.",
+        "image": "🌅"
+      },
+      {
+        "word": "Brush",
+        "sentence": "I brush my teeth.",
+        "image": "🪥"
+      },
+      {
+        "word": "Sleep",
+        "sentence": "I sleep at night.",
+        "image": "🌙"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "I wake up in the morning.",
+        "question": "What do you do before bed?",
+        "answers": [
+          "Sleep",
+          "Wake up",
+          "Have lunch"
+        ],
+        "correct": "Sleep",
+        "hint": "We sleep at night."
+      },
+      {
+        "sentence": "I brush my teeth.",
+        "question": "What do you do before bed?",
+        "answers": [
+          "Sleep",
+          "Wake up",
+          "Have lunch"
+        ],
+        "correct": "Sleep",
+        "hint": "We sleep at night."
+      }
+    ],
+    "quiz": {
+      "question": "What do you do before bed?",
+      "answers": [
+        "Sleep",
+        "Wake up",
+        "Have lunch"
+      ],
+      "correct": "Sleep",
+      "hint": "We sleep at night."
+    }
+  },
+  "stories": {
+    "slug": "stories",
+    "title": "Stories",
+    "emoji": "📚",
+    "description": "Listen to a tiny story.",
+    "vocabulary": [
+      {
+        "word": "Little fox",
+        "sentence": "A little fox sees a star.",
+        "image": "🦊"
+      },
+      {
+        "word": "Shiny star",
+        "sentence": "The star shines at night.",
+        "image": "⭐"
+      },
+      {
+        "word": "Good night",
+        "sentence": "The fox goes home.",
+        "image": "🏡"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "A little fox sees a star.",
+        "question": "What does the fox see?",
+        "answers": [
+          "A star",
+          "A boat",
+          "A cake"
+        ],
+        "correct": "A star",
+        "hint": "The little fox sees a star."
+      },
+      {
+        "sentence": "The star shines at night.",
+        "question": "What does the fox see?",
+        "answers": [
+          "A star",
+          "A boat",
+          "A cake"
+        ],
+        "correct": "A star",
+        "hint": "The little fox sees a star."
+      }
+    ],
+    "quiz": {
+      "question": "What does the fox see?",
+      "answers": [
+        "A star",
+        "A boat",
+        "A cake"
+      ],
+      "correct": "A star",
+      "hint": "The little fox sees a star."
+    }
+  },
+  "songs": {
+    "slug": "songs",
+    "title": "Songs",
+    "emoji": "🎵",
+    "description": "Explore rhythm and simple English.",
+    "vocabulary": [
+      {
+        "word": "Hello",
+        "sentence": "Hello, hello! How are you?",
+        "image": "👋"
+      },
+      {
+        "word": "Clap",
+        "sentence": "Clap your hands with me.",
+        "image": "👏"
+      },
+      {
+        "word": "Goodbye",
+        "sentence": "Goodbye, see you soon!",
+        "image": "🎶"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "Hello, hello! How are you?",
+        "question": "Which word do we say when we leave?",
+        "answers": [
+          "Hello",
+          "Goodbye",
+          "Please"
+        ],
+        "correct": "Goodbye",
+        "hint": "We say goodbye when we leave."
+      },
+      {
+        "sentence": "Clap your hands with me.",
+        "question": "Which word do we say when we leave?",
+        "answers": [
+          "Hello",
+          "Goodbye",
+          "Please"
+        ],
+        "correct": "Goodbye",
+        "hint": "We say goodbye when we leave."
+      }
+    ],
+    "quiz": {
+      "question": "Which word do we say when we leave?",
+      "answers": [
+        "Hello",
+        "Goodbye",
+        "Please"
+      ],
+      "correct": "Goodbye",
+      "hint": "We say goodbye when we leave."
+    }
+  },
+  "grammar": {
+    "slug": "grammar",
+    "title": "Grammar",
+    "emoji": "✏️",
+    "description": "Build simple English sentences.",
+    "vocabulary": [
+      {
+        "word": "I am",
+        "sentence": "I am happy.",
+        "image": "😊"
+      },
+      {
+        "word": "You are",
+        "sentence": "You are kind.",
+        "image": "💛"
+      },
+      {
+        "word": "It is",
+        "sentence": "It is a red ball.",
+        "image": "🔴"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "I am happy.",
+        "question": "Choose the correct sentence.",
+        "answers": [
+          "She are happy.",
+          "She is happy.",
+          "She am happy."
+        ],
+        "correct": "She is happy.",
+        "hint": "Use is with she."
+      },
+      {
+        "sentence": "You are kind.",
+        "question": "Choose the correct sentence.",
+        "answers": [
+          "She are happy.",
+          "She is happy.",
+          "She am happy."
+        ],
+        "correct": "She is happy.",
+        "hint": "Use is with she."
+      }
+    ],
+    "quiz": {
+      "question": "Choose the correct sentence.",
+      "answers": [
+        "She are happy.",
+        "She is happy.",
+        "She am happy."
+      ],
+      "correct": "She is happy.",
+      "hint": "Use is with she."
+    }
+  },
+  "conversation": {
+    "slug": "conversation",
+    "title": "Conversation",
+    "emoji": "💬",
+    "description": "Practice friendly conversations.",
+    "vocabulary": [
+      {
+        "word": "Hello",
+        "sentence": "Hello! My name is Foxy.",
+        "image": "🦊"
+      },
+      {
+        "word": "How are you?",
+        "sentence": "I am fine, thank you.",
+        "image": "🙂"
+      },
+      {
+        "word": "Thank you",
+        "sentence": "You are welcome!",
+        "image": "💛"
+      }
+    ],
+    "exercises": [
+      {
+        "sentence": "Hello! My name is Foxy.",
+        "question": "What can you say after someone helps you?",
+        "answers": [
+          "Thank you",
+          "Good night",
+          "Goodbye"
+        ],
+        "correct": "Thank you",
+        "hint": "Say thank you to show you are grateful."
+      },
+      {
+        "sentence": "I am fine, thank you.",
+        "question": "What can you say after someone helps you?",
+        "answers": [
+          "Thank you",
+          "Good night",
+          "Goodbye"
+        ],
+        "correct": "Thank you",
+        "hint": "Say thank you to show you are grateful."
+      }
+    ],
+    "quiz": {
+      "question": "What can you say after someone helps you?",
+      "answers": [
+        "Thank you",
+        "Good night",
+        "Goodbye"
+      ],
+      "correct": "Thank you",
+      "hint": "Say thank you to show you are grateful."
+    }
+  }
+}

@@ -3,35 +3,50 @@
 {% block title %}English Lessons{% endblock %}
 
 {% block content %}
-  <section class="hero">
-    <div>
-      <h1>Lessons</h1>
-      <p class="mission"><span>📚 Step</span> <span>by</span> <span>step!</span></p>
-    </div>
-    <span class="hero-emoji" aria-hidden="true">📖</span>
-  </section>
+<section class="hero learning-hero">
+  <div>
+    <h1>Lessons</h1>
+    <p class="mission"><span>📚 Step</span> <span>by</span> <span>step!</span></p>
+    <p>Choose a topic and learn with Foxy!</p>
+  </div>
+  <img class="learning-hero-art" src="{{ url_for('static', filename='images/learning/foxy-storybook.svg') }}" alt="A sunny learning world">
+</section>
 
-  <section class="tiles">
-    <a class="tile tile--purple" href="{{ url_for('english_lesson') }}">
-      <span class="tile-art">🦊</span><b>Learn with Foxy</b><small>Listen, read and answer</small><span class="tile-go">Start ▶</span>
-    </a>
-  </section>
-  <section aria-labelledby="grammar-title">
-    <h2 id="grammar-title">Grammar courses</h2>
-    <p>Intermediate · Earn two stars to open the next course.</p>
-    <div class="tiles">
-      {% for c in grammar_courses %}
-        {% if c.unlocked %}<a class="tile tile--{{ c.color }}" href="{{ url_for('grammar.lesson', slug=c.slug) }}">
-        {% else %}<div class="tile tile--{{ c.color }}" aria-disabled="true">{% endif %}
-          <span class="tile-art" aria-hidden="true">{{ c.icon }}</span><b>{{ c.title }}</b>
-          {% if c.unlocked %}
-            <small>{{ c.stars }} / 3 ⭐</small><span class="tile-go">{{ 'Try again' if c.stars else 'Start' }} ▶</span>
-          </a>{% else %}
-            <small>🔒 Earn two stars in {{ c.previous }}.</small>
-          </div>{% endif %}
-      {% endfor %}
-    </div>
-  </section>
+<section class="learning-intro">
+  <img src="{{ url_for('static', filename='images/teacher-fox.png') }}" alt="Foxy" class="learning-foxy">
+  <div><h2>Learn with Foxy</h2><p>Listen, discover new words, practise and earn stars.</p>
+    <a class="kids-btn kids-btn-primary" href="{{ url_for('english_lesson') }}">Start a lesson ▶</a>
+  </div>
+</section>
+
+<h2 class="section-title">Explore all lessons</h2>
+<p class="muted">Beginner and elementary activities for young learners.</p>
+<section class="course-grid" aria-label="English lesson categories">
+{% for c in lesson_categories %}
+  <a class="course-card" href="{{ url_for('english_lesson', category=c.slug) }}" style="--course-bg: {{ c.bg }}">
+    <img src="{{ url_for('static', filename='images/learning/' ~ c.slug ~ '.svg') }}" alt="" loading="lazy">
+    <span class="course-card-title">{{ c.emoji }} {{ c.title }}</span>
+    <span class="course-card-description">{{ c.description }}</span>
+    <span class="course-card-cta">Learn now →</span>
+  </a>
+{% endfor %}
+</section>
+
+<section aria-labelledby="grammar-title" class="grammar-extra">
+  <h2 id="grammar-title">Grammar courses</h2>
+  <p>Intermediate · Earn two stars to open the next course.</p>
+  <div class="tiles">
+    {% for c in grammar_courses %}
+      {% if c.unlocked %}<a class="tile tile--{{ c.color }}" href="{{ url_for('grammar.lesson', slug=c.slug) }}">
+      {% else %}<div class="tile tile--{{ c.color }}" aria-disabled="true">{% endif %}
+        <span class="tile-art" aria-hidden="true">{{ c.icon }}</span><b>{{ c.title }}</b>
+        {% if c.unlocked %}
+          <small>{{ c.stars }} / 3 ⭐</small><span class="tile-go">{{ 'Try again' if c.stars else 'Start' }} ▶</span>
+        </a>{% else %}
+          <small>🔒 Earn two stars in {{ c.previous }}.</small>
+        </div>{% endif %}
+    {% endfor %}
+  </div>
+</section>
 {% endblock %}
-
 {% block fox_text %}Let's learn step by step! 📚{% endblock %}

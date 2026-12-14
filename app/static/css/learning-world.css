@@ -1,0 +1,271 @@
+/* EduKids English - additive learning-world theme */
+body.learning-world {
+  background:
+    radial-gradient(circle at 8% 10%, rgba(255,243,203,.8), transparent 25%),
+    radial-gradient(circle at 94% 18%, rgba(225,220,255,.8), transparent 28%),
+    #f4f7ff;
+  overflow-x: hidden;
+}
+body.learning-world::before {
+  content: "🦋        ☁️                     🐦                 ✨";
+  position: fixed; inset: 12% 0 auto 0; height: 80px;
+  pointer-events: none; z-index: -1; opacity: .38;
+  font-size: 25px; letter-spacing: 5vw;
+  animation: world-drift 24s linear infinite alternate;
+}
+body.learning-world::after {
+  content: ""; position: fixed; inset: auto 0 0; height: 125px;
+  pointer-events: none; z-index: -1;
+  background: linear-gradient(0deg, rgba(191,232,199,.24), transparent);
+}
+@keyframes world-drift { from { transform: translateX(-2%); } to { transform: translateX(3%); } }
+.learning-hero { position: relative; overflow: hidden; isolation: isolate; }
+.learning-hero::after {
+  content: "☁️          🦋                 ☁️";
+  position: absolute; z-index: -1; inset: 12px 8px auto auto;
+  color: white; opacity: .7; font-size: 28px; letter-spacing: 24px;
+  animation: cloud-float 8s ease-in-out infinite alternate;
+}
+@keyframes cloud-float { from { transform: translateX(-8px); } to { transform: translateX(14px); } }
+.learning-hero-art { width: min(280px, 38%); border-radius: 26px; box-shadow: 0 8px 24px #526b9b14; }
+.learning-intro {
+  display: flex; align-items: center; gap: 22px; margin: 22px 0;
+  padding: 18px 26px; border-radius: 28px; background: #fff;
+  box-shadow: 0 8px 28px #526b9b14;
+}
+.learning-foxy { width: 112px; height: 112px; object-fit: contain; }
+.learning-intro h2 { margin: 0 0 6px; }
+.learning-intro p { color: var(--muted); margin: 0 0 10px; }
+.course-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 18px 0 40px; }
+.course-card {
+  min-width: 0; padding: 12px; border-radius: 24px; background: #fff;
+  box-shadow: 0 8px 28px #526b9b14; display: flex; flex-direction: column;
+  gap: 8px; border: 3px solid transparent; transition: transform .2s,border-color .2s;
+}
+.course-card:hover { transform: translateY(-4px); border-color: var(--blue); }
+.course-card img { width: 100%; aspect-ratio: 1.5; object-fit: cover; border-radius: 16px; background: var(--course-bg); }
+.course-card-title { font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+.course-card-description { color: var(--muted); font-size: .95rem; }
+.course-card-cta { color: var(--blue-dark); font-weight: 700; margin-top: auto; padding: 6px 0; }
+.grammar-extra { margin: 38px 0; }
+.lesson-toolbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  margin: 20px 0; padding: 14px 18px; border-radius: 22px; background: #fff;
+  box-shadow: 0 8px 28px #526b9b14;
+}
+.lesson-toolbar label { font-weight: 700; color: var(--ink); }
+.lesson-toolbar .kids-select { margin: 0; min-height: 48px; }
+.lesson-toolbar .kids-btn { margin: 0 0 0 auto; min-height: 48px; }
+.lesson-hero-fox img { width: 145px; max-height: 155px; object-fit: contain; }
+.lesson-panel {
+  margin: 22px 0; padding: 26px; border-radius: 28px; background: #fff;
+  box-shadow: 0 8px 28px #526b9b14;
+}
+.lesson-panel-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; text-align: left; }
+.lesson-panel-heading h2 { margin: 0 0 4px; }
+.lesson-panel-heading p { margin: 0; color: var(--muted); font-size: .95rem; }
+.lesson-step {
+  width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center;
+  border-radius: 50%; color: #fff; background: var(--blue-btn); font-size: 1.4rem; font-weight: 800;
+}
+.vocabulary-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.vocabulary-card {
+  display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 18px 12px;
+  border: 2px solid #edf1fa; border-radius: 20px; background: #fbfcff; cursor: pointer;
+}
+.vocabulary-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+.vocabulary-image { font-size: 2.5rem; }
+.vocabulary-card strong { font-size: 1.2rem; }
+.vocabulary-card small { color: var(--muted); text-align: center; line-height: 1.4; }
+.vocabulary-audio { color: var(--blue-dark); font-size: .85rem; font-weight: 700; }
+.sentence-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; border-radius: 20px; background: #f1f6ff; }
+.reading-text { font-size: clamp(1.15rem,3vw,1.6rem); font-weight: 700; margin: 0; line-height: 1.5; }
+.listen-button { border: 0; border-radius: 16px; background: #fff; padding: 12px 16px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.lesson-question { margin: 20px 0 12px; font-size: clamp(1.2rem,3vw,1.6rem); text-align: center; }
+.lesson-answers { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.lesson-answer {
+  width: 100%; min-height: 62px; padding: 14px 18px; border: 2px solid #edf1fa;
+  border-radius: 18px; background: #f6f8ff; color: var(--ink); font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 0 #e0e6f4; transition: .15s;
+}
+.lesson-answer:hover:not(:disabled) { border-color: var(--blue); transform: translateY(-2px); }
+.lesson-answer:disabled { cursor: default; opacity: .7; }
+.lesson-answer.is-wrong { color: #9299a9; background: #f0f1f4; border-color: #e3e5e9; box-shadow: none; text-decoration: line-through; }
+.lesson-answer.is-correct,.lesson-answer.is-revealed { color: #24794f; background: #e7f8ee; border-color: #8dd7ad; box-shadow: 0 4px 0 #c1ebd0; }
+.lesson-feedback { min-height: 28px; text-align: center; font-weight: 700; color: #bd7b2e; }
+.lesson-hint { padding: 12px 16px; border-radius: 16px; background: #fff6d6; color: #76551c; font-weight: 700; }
+.lesson-actions { display: flex; justify-content: center; }
+.quiz-panel { background: linear-gradient(130deg,#fff,#f5f0ff); }
+#quiz-feedback { text-align: center; font-weight: 700; }
+body[data-learning-theme="forest"] { background: radial-gradient(circle at 12% 14%,#e5f7dc,transparent 25%),#f4f7ff; }
+body[data-learning-theme="night"] { background: radial-gradient(circle at 88% 10%,#e7e3ff,transparent 28%),#eef0ff; }
+@media(max-width:800px) {
+ .course-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .learning-hero-art { width: 42%; }
+}
+@media(max-width:560px) {
+ .course-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+ .course-card { padding: 8px; border-radius: 17px; }
+ .course-card-title { font-size: 1rem; }
+ .course-card-description { font-size: .82rem; }
+ .learning-intro { padding: 14px; gap: 10px; }
+ .learning-foxy { width: 82px; height: 82px; }
+ .learning-hero-art { width: 100%; max-width: 230px; }
+ .lesson-toolbar { align-items: stretch; }
+ .lesson-toolbar label { width: 100%; }
+ .lesson-toolbar .kids-select,.lesson-toolbar .kids-btn { width: 100%; margin: 0; }
+ .lesson-panel { padding: 19px 14px; }
+ .vocabulary-grid { grid-template-columns: 1fr; }
+ .vocabulary-card { flex-direction: row; text-align: left; }
+ .vocabulary-card small { flex: 1; text-align: left; }
+ .sentence-card { align-items: flex-start; flex-direction: column; }
+}
+@media(prefers-reduced-motion:reduce) {
+ body.learning-world::before,.learning-hero::after { animation: none !important; }
+}
+
+
+/* === Global illustrated background (user-provided artwork) ===
+   Loaded from base.html, so it appears consistently on every interface. */
+html { min-height: 100%; background: #fff7d8; }
+body {
+  min-height: 100vh;
+  background: transparent !important;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("../images/backgrounds/kids-world.webp");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+body.learning-world,
+body[data-learning-theme="forest"],
+body[data-learning-theme="night"] {
+  background: transparent !important;
+}
+/* Keep the main content easy to read over the colourful background. */
+.page { position: relative; }
+
+/* === Larger, child-friendly typography === */
+body, button, input, select, textarea {
+  font-family: "Andika", "Fredoka", system-ui, sans-serif;
+}
+h1, h2, h3, h4,
+.brand, .nav-link, .kids-btn,
+.course-card-title, .lesson-question,
+.lesson-panel-heading h2, .section-title,
+.grammar-extra h2 {
+  font-family: "Fredoka", "Andika", system-ui, sans-serif;
+}
+.learning-hero h1 {
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: .01em;
+}
+.learning-hero > div > p:not(.mission) {
+  font-size: clamp(1.08rem, 2vw, 1.35rem);
+  line-height: 1.55;
+}
+.section-title, .grammar-extra h2 {
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+}
+.course-card-title {
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  line-height: 1.25;
+}
+.course-card-description {
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  line-height: 1.5;
+}
+.course-card-cta {
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+}
+.lesson-panel-heading h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  line-height: 1.2;
+}
+.lesson-panel-heading p,
+.lesson-toolbar label,
+.lesson-toolbar .kids-select,
+.lesson-toolbar .kids-btn {
+  font-size: clamp(1rem, 1.45vw, 1.15rem);
+}
+.vocabulary-card strong {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+}
+.vocabulary-card small {
+  font-size: clamp(.98rem, 1.35vw, 1.1rem);
+  line-height: 1.55;
+}
+.lesson-question {
+  font-size: clamp(1.45rem, 2.7vw, 2rem);
+  line-height: 1.3;
+}
+.lesson-answer {
+  min-height: 68px;
+  font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+  line-height: 1.4;
+}
+.reading-text {
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+}
+.lesson-feedback, .lesson-hint {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.5;
+}
+.kids-btn, .listen-button {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  min-height: 50px;
+}
+
+/* The course header now uses a real illustrated learning scene, not an empty landscape thumbnail. */
+.learning-hero {
+  align-items: center;
+  gap: clamp(18px, 3vw, 42px);
+}
+.learning-hero-art {
+  width: min(360px, 42%);
+  aspect-ratio: 1.52;
+  object-fit: cover;
+  border: 5px solid rgba(255,255,255,.88);
+  border-radius: 30px;
+  box-shadow: 0 12px 30px rgba(73,92,145,.16);
+  background: linear-gradient(135deg,#fff2bf,#e5f5ff);
+}
+
+/* Slightly stronger white surfaces preserve contrast on top of the shared background. */
+.learning-intro, .lesson-panel, .lesson-toolbar, .course-card, .grammar-extra .tile {
+  background-color: rgba(255,255,255,.94);
+  backdrop-filter: blur(5px);
+}
+
+@media (max-width: 800px) {
+  .learning-hero-art { width: 38%; }
+}
+@media (max-width: 560px) {
+  body::before {
+    background-position: center center;
+    background-attachment: scroll;
+  }
+  .learning-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .learning-hero-art {
+    width: 100%;
+    max-width: 330px;
+    align-self: center;
+    border-radius: 24px;
+  }
+  .course-card-title { font-size: 1.12rem; }
+  .course-card-description { font-size: .98rem; }
+  .lesson-answer { min-height: 64px; font-size: 1.08rem; }
+}

@@ -13,8 +13,8 @@ from flask import (
     jsonify
 )
 from app.grammar import grammar, course_cards, generate_examples
-from app.services.ai_service import get_gemini_client
-from app.services.progress import get_stats
+from app.services.ai_service import get_gemini_client, generate_json
+from app.services.progress import get_stats, save_answer
 from app.words_routes import register_words_routes
 from dotenv import load_dotenv
 from werkzeug.security import (
@@ -167,6 +167,30 @@ def dashboard():
     )
 
 # ==========================================
+# ADDITIVE KIDS LESSON LIBRARY
+# ==========================================
+LESSON_LIBRARY_PATH = os.path.join(app.static_folder, "data", "lessons.json")
+
+def load_lesson_library():
+    with open(LESSON_LIBRARY_PATH, encoding="utf-8") as lesson_file:
+        return json.load(lesson_file)
+
+LESSON_CATEGORIES = [
+    {"slug": "alphabet", "title": "Alphabet", "emoji": "🔤", "bg": "#eaf2ff", "description": "Letters and first sounds."},
+    {"slug": "numbers", "title": "Numbers", "emoji": "🔢", "bg": "#fff3d9", "description": "Count from one to ten."},
+    {"slug": "colors", "title": "Colors", "emoji": "🎨", "bg": "#fce9f1", "description": "Discover colors around you."},
+    {"slug": "animals", "title": "Animals", "emoji": "🦁", "bg": "#e6f6eb", "description": "Meet friendly animals."},
+    {"slug": "family", "title": "Family", "emoji": "👨‍👩‍👧", "bg": "#f1eaff", "description": "Talk about your family."},
+    {"slug": "food", "title": "Fruits & Food", "emoji": "🍎", "bg": "#fff0e2", "description": "Name food and fruit."},
+    {"slug": "body", "title": "Body", "emoji": "🧍", "bg": "#e6f4ff", "description": "Learn parts of the body."},
+    {"slug": "routine", "title": "Daily Routine", "emoji": "⏰", "bg": "#fff6dc", "description": "Talk about your day."},
+    {"slug": "stories", "title": "Stories", "emoji": "📚", "bg": "#f0eaff", "description": "Listen to tiny stories."},
+    {"slug": "songs", "title": "Songs", "emoji": "🎵", "bg": "#e8f8f1", "description": "Learn with rhythm."},
+    {"slug": "grammar", "title": "Grammar", "emoji": "✏️", "bg": "#edf0ff", "description": "Build simple sentences."},
+    {"slug": "conversation", "title": "Conversation", "emoji": "💬", "bg": "#e9f7ff", "description": "Practise friendly English."},
+]
+
+# ==========================================
 # 3. COURSES PAGE
 # ==========================================
 
@@ -179,6 +203,7 @@ def courses_home():
     return render_template(
         "main/courses.html",
         grammar_courses=course_cards(),
+        lesson_categories=LESSON_CATEGORIES,
         user=session["user"]
     )
 
@@ -400,41 +425,111 @@ def logout():
 
 @app.route("/api/generate-lesson", methods=["POST"])
 def generate_lesson():
-    payload = request.get_json(silent=True)
-    if isinstance(payload, dict) and "grammar_course" in payload:
-        return generate_examples(payload["grammar_course"])
+    data = request.get_json(silent=True) or {}
+    if "grammar_course" in data:
+        return generate_examples(data["grammar_course"])
+
+    if "user" not in session:
+        return jsonify({"error": "Please log in."}), 401
+
+    topic = str(data.get("topic", "animals")).strip().lower()
+    level = str(data.get("level", "beginner")).strip().lower()
+    allowed_topics = {item["slug"] for item in LESSON_CATEGORIES}
+    if topic not in allowed_topics or level not in {"beginner", "elementary"}:
+        return jsonify({"error": "Choose a valid topic and level."}), 400
+
+    prompt = f"""
+Create a complete English mini-lesson for children aged 5 to 10.
+Topic: {topic}
+Level: {level}
+Return one JSON object with:
+{{
+ "title":"short title",
+ "description":"one simple sentence",
+ "vocabulary":[{{"word":"word","sentence":"very simple example","image":"one relevant emoji"}}],
+ "exercises":[
+   {{"sentence":"short sentence to listen to","question":"simple question","answers":["A","B","C"],"correct":"A","hint":"short helpful hint"}},
+   {{"sentence":"short sentence to listen to","question":"simple question","answers":["A","B","C"],"correct":"A","hint":"short helpful hint"}}
+ ],
+ "quiz":{{"question":"one final question","answers":["A","B","C"],"correct":"A","hint":"short hint"}}
+}}
+Requirements: exactly 3 vocabulary items, 2 exercises and 1 quiz. Exactly 3 different answer choices per question. Use simple, positive, age-appropriate English.
+"""
+    instruction = "You are Foxy, a kind and patient English teacher for children aged 5 to 10. Return valid JSON only."
     try:
-        data = request.get_json() or {}
-
-        level = data.get("level", "beginner")
-        topic = data.get("topic", "animals")
-
-        prompt = f"""
-        You are a friendly English teacher for children.
-        Create one original English lesson.
-        Level: {level}
-        Topic: {topic}
-
-        Return ONLY valid JSON with these keys:
-        sentence: a short English sentence
-        question: a question about the sentence
-        answers: an array of exactly 3 possible answers
-        correct_answer: the correct answer
-        """
-
-        response = get_gemini_client().models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt,
-            config={"response_mime_type": "application/json"}
-        )
-
-        lesson = json.loads(response.text)
-
+        lesson = generate_json(prompt, instruction)
+        if not isinstance(lesson.get("vocabulary"), list) or len(lesson["vocabulary"]) != 3:
+            raise ValueError("Invalid vocabulary")
+        if not isinstance(lesson.get("exercises"), list) or len(lesson["exercises"]) != 2:
+            raise ValueError("Invalid exercises")
+        if not isinstance(lesson.get("quiz"), dict):
+            raise ValueError("Invalid quiz")
+        for question in lesson["exercises"] + [lesson["quiz"]]:
+            answers = question.get("answers")
+            if not isinstance(answers, list) or len(answers) != 3 or len(set(answers)) != 3:
+                raise ValueError("Invalid answer choices")
+            if question.get("correct") not in answers:
+                raise ValueError("Invalid correct answer")
+        lesson["slug"] = topic
+        lesson["title"] = str(lesson.get("title") or topic.title())[:80]
+        lesson["description"] = str(lesson.get("description") or "Let's learn together!")[:180]
+        session["active_ai_lesson"] = {"topic": topic, "lesson": lesson}
         return jsonify(lesson)
+    except Exception:
+        app.logger.exception("AI lesson generation failed")
+        return jsonify({"error": "AI lesson is temporarily unavailable. The ready-made lesson is still available."}), 503
 
-    except Exception as e:
-        app.logger.exception("Lesson generation failed")
-        return jsonify({"error": str(e)}), 500
+
+@app.route("/api/lesson/select", methods=["POST"])
+def select_ready_made_lesson():
+    if "user" not in session:
+        return jsonify({"error": "Please log in."}), 401
+    data = request.get_json(silent=True) or {}
+    topic = str(data.get("topic", "")).lower()
+    if topic not in {item["slug"] for item in LESSON_CATEGORIES}:
+        return jsonify({"error": "Invalid lesson topic."}), 400
+    session.pop("active_ai_lesson", None)
+    return jsonify({"success": True})
+
+
+@app.route("/api/lesson/answer", methods=["POST"])
+def lesson_answer():
+    if "user" not in session:
+        return jsonify({"error": "Please log in."}), 401
+    data = request.get_json(silent=True) or {}
+    topic = str(data.get("topic", "")).lower()
+    kind = str(data.get("kind", "exercise"))
+    try:
+        number = int(data.get("number"))
+    except (TypeError, ValueError):
+        return jsonify({"error": "Invalid question."}), 400
+    if topic not in {item["slug"] for item in LESSON_CATEGORIES} or kind not in {"exercise", "quiz"}:
+        return jsonify({"error": "Invalid lesson activity."}), 400
+    try:
+        active = session.get("active_ai_lesson") or {}
+        if active.get("topic") == topic:
+            lesson = active["lesson"]
+        else:
+            lesson = load_lesson_library()[topic]
+        question = lesson["quiz"] if kind == "quiz" else lesson["exercises"][number]
+        if kind == "quiz":
+            star_number = 3
+        else:
+            star_number = number
+        answer = str(data.get("answer", ""))[:120]
+        correct = answer == str(question.get("correct", ""))
+        if correct:
+            save_answer(session["user"], "lesson:" + topic, star_number, True)
+        return jsonify({
+            "correct": correct,
+            "expected": question.get("correct", ""),
+            "hint": question.get("hint", ""),
+            "feedback": "Excellent! You earned a star!" if correct else "Good try! Listen and try again."
+        })
+    except (KeyError, IndexError, TypeError):
+        return jsonify({"error": "This lesson activity could not be found."}), 404
+
+
 # ==========================================
 # ENGLISH AI LESSON
 # ==========================================
@@ -445,9 +540,14 @@ def english_lesson():
     if "user" not in session:
         return redirect(url_for("login"))
 
+    selected_category = request.args.get("category", "animals").lower()
+    if selected_category not in {item["slug"] for item in LESSON_CATEGORIES}:
+        selected_category = "animals"
     return render_template(
         "lesson.html",
-        user=session["user"]
+        user=session["user"],
+        lesson_categories=LESSON_CATEGORIES,
+        selected_category=selected_category
     )
 if __name__ == "__main__":
 
