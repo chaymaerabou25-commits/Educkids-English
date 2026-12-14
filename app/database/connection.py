@@ -1,6 +1,10 @@
 import sqlite3
+import os
 
-DATABASE = "edukids.db"
+if os.getenv("VERCEL"):
+    DATABASE = os.getenv("DATABASE_PATH", "/tmp/edukids.db")
+else:
+    DATABASE = os.getenv("DATABASE_PATH", "edukids.db")
 
 def get_db_connection():
     conn = sqlite3.connect(DATABASE)

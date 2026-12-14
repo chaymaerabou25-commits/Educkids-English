@@ -23,6 +23,7 @@ from werkzeug.security import (
 )
 
 from app.database.connection import get_db_connection
+from app.database.init_db import create_tables
 from app.services.ai_service import (
     generate_pronunciation_activity,
     evaluate_pronunciation_audio
@@ -40,10 +41,11 @@ app = Flask(
     static_folder="app/static"
 )
 load_dotenv()
+app.secret_key = os.getenv("SECRET_KEY", "edukids_secret_key_2026")
+create_tables()
 
 app.register_blueprint(grammar)
 
-app.secret_key = "edukids_secret_key_2026"
 app.config["MAX_CONTENT_LENGTH"] = 6 * 1024 * 1024
 register_quiz_routes(app)
 register_reading_routes(app)
